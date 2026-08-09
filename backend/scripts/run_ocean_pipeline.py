@@ -127,8 +127,11 @@ PIPELINE = [
     # --------------------------------------------------------
     # 11. PREDICTION
     # --------------------------------------------------------
-    # Add these after your teammate completes the prediction
-    # scripts and their exact output filenames are confirmed.
+    {
+        "name": "Prediction",
+        "script": PREDICTION_DIR / "run_prediction.py",
+        "output": PROCESSED_DIR / "predictions" / "ocean_predictions.parquet",
+    },
 ]
 
 

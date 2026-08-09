@@ -1,18 +1,71 @@
 import duckdb
 import os
+import shutil
 import time
 
 # ============================================================
 # CONFIGURATION
 # ============================================================
 
-PROCESSED = "../processed"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(SCRIPT_DIR, "..", "..", "..")
+)
+
+PROCESSED = os.path.join(
+    PROJECT_ROOT,
+    "processed"
+)
 
 OUTPUT = os.path.join(
     PROCESSED,
     "ocean_fusion_duckdb.parquet"
 )
 
+DEFAULT_TEMP_DRIVE_CANDIDATES = [
+    "D:\\",
+    "F:\\",
+    os.path.splitdrive(PROJECT_ROOT)[0] + "\\"
+]
+
+MIN_TEMP_FREE_GB = 20
+MAX_TEMP_GB = 40
+
+
+def choose_temp_dir(candidates, min_free_gb):
+    best_drive = None
+    best_free = -1
+
+    for root in candidates:
+        try:
+            root = os.path.abspath(root)
+            print(f"Checking temp drive candidate: {root}")
+            print(f"  exists: {os.path.isdir(root)}")
+
+            if not os.path.isdir(root):
+                continue
+
+            free = shutil.disk_usage(root).free
+            print(f"  free bytes: {free}")
+
+            if free > best_free:
+                best_free = free
+                best_drive = root
+        except OSError as exc:
+            print(f"  candidate error: {exc}")
+            continue
+
+    if best_drive is None or best_free < min_free_gb * 1024**3:
+        return None
+
+    return os.path.join(best_drive, "duckdb_temp")
+
+TEMP_DIR = choose_temp_dir(DEFAULT_TEMP_DRIVE_CANDIDATES, MIN_TEMP_FREE_GB)
+
+if TEMP_DIR is None:
+    TEMP_DIR = os.path.join(PROCESSED, "duckdb_temp")
+
+print(f"Selected DuckDB TEMP_DIR: {TEMP_DIR}")
 GRID_SIZE = 0.25
 
 # ============================================================
@@ -35,16 +88,21 @@ con = duckdb.connect()
 con.execute("SET memory_limit='2GB'")
 
 # Use a few threads instead of all CPU cores
-con.execute("SET threads=4")
+con.execute("SET threads=2")
+
+# Avoid high memory overhead due to insertion-order preservation
+con.execute("SET preserve_insertion_order=false")
 
 # Enable temporary disk storage if DuckDB needs it
-con.execute("""
-    SET temp_directory='../processed/duckdb_temp'
+os.makedirs(TEMP_DIR, exist_ok=True)
+con.execute(f"""
+    SET temp_directory='{TEMP_DIR.replace('\\', '/')}'
 """)
+con.execute("PRAGMA max_temp_directory_size='10GB'")
 
 print("\nDuckDB configured")
 print("Memory limit: 2 GB")
-print("Threads: 4")
+print("Threads: 2")
 print("Grid size:", GRID_SIZE)
 
 

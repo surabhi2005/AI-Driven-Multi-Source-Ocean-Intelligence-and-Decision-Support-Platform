@@ -5,6 +5,7 @@ import numpy as np
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.cluster import DBSCAN
+from sklearn.decomposition import PCA
 
 
 PROJECT_ROOT = os.path.abspath(
@@ -260,42 +261,62 @@ print(
     f"{sample_size:,}"
 )
 
-
-sample = X.sample(
-    n=sample_size,
-    random_state=42
-)
-
-
+# Adaptive sampling + PCA to reduce memory usage during DBSCAN
+current_sample_size = sample_size
+min_sample_size = 5_000
+attempt = 0
+dbscan = None
+sample_labels = None
+pca = None
 scaler = StandardScaler()
 
+while current_sample_size >= min_sample_size:
 
-print("\nStandardizing sample...")
+    attempt += 1
 
-sample_scaled = scaler.fit_transform(
-    sample.astype("float32")
-)
+    print(f"\nAttempt {attempt}: sampling {current_sample_size:,} rows for DBSCAN")
 
+    sample = X.sample(
+        n=current_sample_size,
+        random_state=42
+    )
 
-print("✓ Standardization complete")
+    print("\nStandardizing sample...")
+    sample_scaled = scaler.fit_transform(
+        sample.astype("float32")
+    )
 
+    # Reduce dimensionality before DBSCAN to lower memory & compute
+    n_components = min(10, sample_scaled.shape[1])
+    pca = PCA(n_components=n_components, random_state=42)
+    sample_pca = pca.fit_transform(sample_scaled)
 
-print("\nRunning DBSCAN...")
+    print("✓ Standardization + PCA complete")
 
-print("EPS:", EPS)
-print("Min samples:", MIN_SAMPLES)
+    print("\nRunning DBSCAN...")
+    print("EPS:", EPS)
+    print("Min samples:", MIN_SAMPLES)
 
+    # Use single-threaded DBSCAN to reduce memory pressure from parallel workers
+    dbscan = DBSCAN(
+        eps=EPS,
+        min_samples=MIN_SAMPLES,
+        n_jobs=1
+    )
 
-dbscan = DBSCAN(
-    eps=EPS,
-    min_samples=MIN_SAMPLES,
-    n_jobs=THREADS
-)
+    try:
+        sample_labels = dbscan.fit_predict(sample_pca)
+        # success
+        break
 
+    except MemoryError:
+        print(f"MemoryError: DBSCAN failed on sample size {current_sample_size:,}, reducing sample and retrying")
+        # halve the sample and retry
+        current_sample_size = current_sample_size // 2
+        continue
 
-sample_labels = dbscan.fit_predict(
-    sample_scaled
-)
+if sample_labels is None:
+    raise MemoryError("DBSCAN failed on all sample sizes; consider increasing swap/temp space or using a smaller TRAINING_SIZE")
 
 
 cluster_labels = sorted(
@@ -337,7 +358,7 @@ for cluster_id in cluster_labels:
         sample_labels == cluster_id
     )
 
-    points = sample_scaled[mask]
+    points = sample_pca[mask]
 
     centres[cluster_id] = points.mean(
         axis=0
@@ -351,9 +372,15 @@ for cluster_id in cluster_labels:
 print("\nClassifying complete dataset...")
 
 
+
 all_scaled = scaler.transform(
     X.astype("float32")
 )
+
+if pca is not None:
+    all_transformed = pca.transform(all_scaled)
+else:
+    all_transformed = all_scaled
 
 
 if not centres:
@@ -365,6 +392,7 @@ if not centres:
     df["dbscan_cluster"] = -1
     df["dbscan_anomaly"] = 1
     df["dbscan_distance"] = np.nan
+    distance_threshold = np.nan
 
 else:
 
@@ -402,7 +430,7 @@ else:
             len(all_scaled)
         )
 
-        chunk = all_scaled[
+        chunk = all_transformed[
             start:end
         ]
 

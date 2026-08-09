@@ -14,7 +14,12 @@ import pyarrow.parquet as pq
 # PATHS
 # ============================================================
 
-BASE_DIR = r"E:\AI-Driven Multi-Source Ocean Intelligence and Decision Support Platform with a Historical Ocean Digital Twin"
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PROJECT_ROOT = os.path.abspath(
+    os.path.join(SCRIPT_DIR, "..", "..", "..")
+)
+
+BASE_DIR = PROJECT_ROOT
 
 ARGO_DIR = os.path.join(
     BASE_DIR,

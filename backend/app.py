@@ -5,10 +5,10 @@ from config import Config
 from extensions import db, bcrypt, jwt
 
 # Import Models
-from models import User
+from models import User, OceanPrediction, ValidatedAnomaly, AnomalyEvent, OceanSummary
 
 # Import Blueprints
-from routes import auth_bp, dashboard_bp
+from routes import auth_bp, dashboard_bp, predictions_bp, ocean_bp, anomalies_bp
 
 
 # Create Flask App
@@ -25,8 +25,11 @@ CORS(app)
 
 
 # Register Blueprints
-app.register_blueprint(auth_bp, url_prefix="/api/auth")
-app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
+app.register_blueprint(auth_bp,        url_prefix="/api/auth")
+app.register_blueprint(dashboard_bp,   url_prefix="/api/dashboard")
+app.register_blueprint(predictions_bp, url_prefix="/api/predictions")
+app.register_blueprint(ocean_bp,       url_prefix="/api/ocean")
+app.register_blueprint(anomalies_bp,   url_prefix="/api/anomalies")
 
 
 # Home Route
