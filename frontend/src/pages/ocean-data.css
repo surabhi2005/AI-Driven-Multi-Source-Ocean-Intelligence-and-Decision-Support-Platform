@@ -1,0 +1,725 @@
+/* ============================================================
+   OCEAN DATA PAGE
+============================================================ */
+
+.ocean-data-page {
+    width: 100%;
+    min-height: 100%;
+    padding: 32px 36px 50px;
+    box-sizing: border-box;
+    color: #14213d;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.ocean-data-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.ocean-data-eyebrow {
+    color: #42a9aa;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.ocean-data-header h1 {
+    margin: 0;
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 750;
+    color: #14213d;
+}
+
+.ocean-data-header p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: #71809b;
+    line-height: 1.6;
+}
+
+.ocean-data-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+
+/* ============================================================
+   LIVE STATUS
+============================================================ */
+
+.data-live-status {
+    height: 42px;
+    padding: 0 16px;
+    border: 1px solid #e2e7f0;
+    border-radius: 22px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #35a5a7;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #79ddd1;
+    box-shadow: 0 0 0 5px rgba(121, 221, 209, 0.15);
+}
+
+.data-refresh-button {
+    height: 42px;
+    padding: 0 17px;
+    border: 1px solid #e1e6ef;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #53627e;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.data-refresh-button:hover {
+    border-color: #42a9aa;
+    color: #268d90;
+}
+
+.data-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   SUMMARY
+============================================================ */
+
+.data-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 26px;
+}
+
+.data-summary-card {
+    min-height: 100px;
+    padding: 18px;
+    border: 1px solid #e1e6ef;
+    border-radius: 15px;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-sizing: border-box;
+}
+
+.summary-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.summary-icon.purple {
+    color: #6d3a91;
+    background: #f0eafa;
+}
+
+.summary-icon.teal {
+    color: #35a5a7;
+    background: #e8f7f6;
+}
+
+.summary-icon.blue {
+    color: #348cb1;
+    background: #eaf5fa;
+}
+
+.summary-icon.orange {
+    color: #d98c1c;
+    background: #fff3df;
+}
+
+.data-summary-card span {
+    display: block;
+    color: #8290a8;
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.data-summary-card strong {
+    display: block;
+    color: #14213d;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+
+/* ============================================================
+   TOOLBAR
+============================================================ */
+
+.ocean-data-toolbar {
+    min-height: 62px;
+    padding: 10px;
+    border: 1px solid #e1e6ef;
+    border-radius: 14px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    box-sizing: border-box;
+}
+
+.data-search {
+    width: min(450px, 100%);
+    height: 42px;
+    border: 1px solid #e0e5ed;
+    border-radius: 9px;
+    background: #f9fafc;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 13px;
+    color: #7a88a0;
+}
+
+.data-search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #273650;
+    font-size: 13px;
+}
+
+.data-search input::placeholder {
+    color: #9aa5b8;
+}
+
+.toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.toolbar-button,
+.limit-select {
+    height: 40px;
+    border: 1px solid #dfe5ed;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #53627e;
+    font-size: 13px;
+}
+
+.toolbar-button {
+    padding: 0 13px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+}
+
+.toolbar-button:hover,
+.toolbar-button.active {
+    color: #308f91;
+    border-color: #78cecb;
+    background: #f1fbfa;
+}
+
+.limit-select {
+    padding: 0 10px;
+    outline: none;
+}
+
+
+/* ============================================================
+   FILTER PANEL
+============================================================ */
+
+.filter-panel {
+    padding: 18px;
+    border: 1px solid #e1e6ef;
+    border-radius: 14px;
+    background: #ffffff;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr) auto;
+    align-items: end;
+    gap: 15px;
+    margin-bottom: 12px;
+}
+
+.filter-field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #687791;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.filter-field input {
+    width: 100%;
+    height: 40px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    border: 1px solid #dfe5ed;
+    border-radius: 8px;
+    outline: none;
+    color: #263650;
+    background: #fbfcfe;
+}
+
+.filter-field input:focus {
+    border-color: #56bfc0;
+    box-shadow: 0 0 0 3px rgba(86, 191, 192, 0.1);
+}
+
+.clear-filter-button {
+    height: 40px;
+    padding: 0 15px;
+    border: 0;
+    border-radius: 8px;
+    background: #eeeaf5;
+    color: #663c88;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+
+/* ============================================================
+   DATA CARD
+============================================================ */
+
+.ocean-data-card {
+    border: 1px solid #e1e6ef;
+    border-radius: 16px;
+    background: #ffffff;
+    overflow: hidden;
+}
+
+.data-card-header {
+    min-height: 78px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.data-card-header h2 {
+    margin: 0;
+    color: #17243e;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.data-card-header p {
+    margin: 5px 0 0;
+    color: #8995a9;
+    font-size: 12px;
+}
+
+.data-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #8995a9;
+    font-size: 12px;
+}
+
+.data-card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.data-error {
+    margin: 15px 18px 0;
+    padding: 14px 16px;
+    border: 1px solid #f3c8ce;
+    border-radius: 10px;
+    background: #fff4f5;
+    color: #c43d62;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.data-error strong,
+.data-error span {
+    display: block;
+}
+
+.data-error strong {
+    font-size: 13px;
+    margin-bottom: 3px;
+}
+
+.data-error span {
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   TABLE
+============================================================ */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ocean-data-table {
+    width: 100%;
+    min-width: 1250px;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.ocean-data-table thead {
+    background: #f8f9fc;
+}
+
+.ocean-data-table th {
+    height: 48px;
+    padding: 0 14px;
+    border-bottom: 1px solid #e6eaf0;
+    color: #78869e;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.ocean-data-table td {
+    height: 62px;
+    padding: 8px 14px;
+    border-bottom: 1px solid #eef1f5;
+    color: #4e5d78;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ocean-data-table tbody tr {
+    transition: background 0.15s ease;
+}
+
+.ocean-data-table tbody tr:hover {
+    background: #f8fbfc;
+}
+
+.ocean-data-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.ocean-data-table small {
+    margin-left: 3px;
+    color: #9ba5b7;
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   TIME
+============================================================ */
+
+.time-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #67758e;
+}
+
+
+/* ============================================================
+   LOCATION
+============================================================ */
+
+.location-cell {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #42a9aa;
+}
+
+.location-cell div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.location-cell strong {
+    color: #273650;
+    font-size: 12px;
+}
+
+.location-cell span {
+    color: #8c98ab;
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   MEASUREMENTS
+============================================================ */
+
+.primary-value {
+    color: #17243e;
+    font-size: 13px;
+}
+
+.measurement-cell {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #64738d;
+}
+
+
+/* ============================================================
+   ANOMALY
+============================================================ */
+
+.anomaly-value {
+    display: inline-flex;
+    align-items: center;
+    min-width: 48px;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #f2f4f7;
+    color: #8792a4;
+}
+
+.anomaly-value.detected {
+    background: #fff0f2;
+    color: #c43d62;
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   QUALITY
+============================================================ */
+
+.quality-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 55px;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 6px;
+    background: #eaf7f5;
+    color: #309b99;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+
+/* ============================================================
+   LOADING / EMPTY
+============================================================ */
+
+.table-loading,
+.table-empty {
+    height: 260px !important;
+    text-align: center !important;
+    color: #8995a9 !important;
+}
+
+.table-loading {
+    display: table-cell;
+    vertical-align: middle;
+}
+
+.table-empty {
+    vertical-align: middle;
+}
+
+.table-empty svg {
+    display: block;
+    margin: 0 auto 10px;
+    color: #72c9c5;
+}
+
+.table-empty strong,
+.table-empty span {
+    display: block;
+}
+
+.table-empty strong {
+    color: #3b4964;
+    margin-bottom: 5px;
+}
+
+.table-empty span {
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   TABLE FOOTER
+============================================================ */
+
+.table-footer {
+    min-height: 48px;
+    padding: 0 20px;
+    border-top: 1px solid #edf0f4;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #8b96a8;
+    font-size: 11px;
+}
+
+.table-footer strong {
+    color: #475670;
+}
+
+
+/* ============================================================
+   FOOTER INFO
+============================================================ */
+
+.data-footer-info {
+    margin-top: 13px;
+    padding: 0 3px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #8b96a8;
+    font-size: 11px;
+}
+
+.data-footer-info label,
+.data-footer-info span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.data-footer-info input {
+    accent-color: #42a9aa;
+}
+
+
+/* ============================================================
+   SPINNER
+============================================================ */
+
+.spinning {
+    animation: oceanDataSpin 0.9s linear infinite;
+}
+
+@keyframes oceanDataSpin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1100px) {
+
+    .data-summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .filter-panel {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .ocean-data-page {
+        padding: 22px 18px 40px;
+    }
+
+    .ocean-data-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .ocean-data-header-actions {
+        width: 100%;
+    }
+
+    .data-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ocean-data-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .data-search {
+        width: 100%;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .filter-panel {
+        grid-template-columns: 1fr;
+    }
+
+    .data-card-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .data-footer-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+}

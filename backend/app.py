@@ -8,7 +8,13 @@ from extensions import db, bcrypt, jwt
 from models import User, OceanPrediction, ValidatedAnomaly, AnomalyEvent, OceanSummary
 
 # Import Blueprints
-from routes import auth_bp, dashboard_bp, predictions_bp, ocean_bp, anomalies_bp
+from routes import (
+    auth_bp,
+    dashboard_bp,
+    predictions_bp,
+    ocean_bp,
+    anomalies_bp,
+)
 
 
 # Create Flask App
@@ -16,6 +22,18 @@ app = Flask(__name__)
 
 # Load Configuration
 app.config.from_object(Config)
+
+# ============================================================
+# Create PostgreSQL Database if it does not exist
+# ============================================================
+
+try:
+    Config.create_database_if_not_exists()
+except Exception as e:
+    print("❌ Database Initialization Error")
+    print(e)
+    raise
+
 
 # Initialize Extensions
 db.init_app(app)
@@ -25,11 +43,12 @@ CORS(app)
 
 
 # Register Blueprints
-app.register_blueprint(auth_bp,        url_prefix="/api/auth")
-app.register_blueprint(dashboard_bp,   url_prefix="/api/dashboard")
+app.register_blueprint(auth_bp, url_prefix="/api/auth")
+app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
 app.register_blueprint(predictions_bp, url_prefix="/api/predictions")
-app.register_blueprint(ocean_bp,       url_prefix="/api/ocean")
-app.register_blueprint(anomalies_bp,   url_prefix="/api/anomalies")
+app.register_blueprint(ocean_bp, url_prefix="/api/ocean")
+app.register_blueprint(anomalies_bp, url_prefix="/api/anomalies")
+
 
 
 # Home Route
@@ -41,7 +60,10 @@ def home():
     }
 
 
+# ============================================================
 # Create tables if they don't exist
+# ============================================================
+
 with app.app_context():
     try:
         db.create_all()
@@ -50,6 +72,7 @@ with app.app_context():
     except Exception as e:
         print("❌ Database Error")
         print(e)
+        raise
 
 
 # Run Server

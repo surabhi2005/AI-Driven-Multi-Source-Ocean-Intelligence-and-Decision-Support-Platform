@@ -1,0 +1,735 @@
+/* =========================================================
+   ANOMALIES PAGE
+========================================================= */
+
+.anomalies-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 28px 50px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.anomalies-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 28px;
+}
+
+.page-eyebrow {
+    margin-bottom: 8px;
+    color: #27aeb2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.anomalies-header h1 {
+    margin: 0;
+    color: #14264d;
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 750;
+}
+
+.anomalies-header p {
+    margin: 8px 0 0;
+    color: #7383a2;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.anomalies-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+}
+
+.live-data-badge {
+    height: 48px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    border: 1px solid #e1e7f0;
+    border-radius: 24px;
+    background: #ffffff;
+
+    color: #20aeb0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7ce1d7;
+    box-shadow: 0 0 0 5px rgba(124, 225, 215, 0.16);
+}
+
+.refresh-btn {
+    height: 48px;
+    padding: 0 18px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: 1px solid #dfe5ef;
+    border-radius: 12px;
+
+    background: #ffffff;
+    color: #596b8d;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.refresh-btn:hover {
+    background: #f8faff;
+    border-color: #cfd8e8;
+}
+
+.refresh-btn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+}
+
+
+/* =========================================================
+   SUMMARY GRID
+========================================================= */
+
+.anomaly-summary-grid {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 18px;
+
+    margin-bottom: 26px;
+}
+
+.anomaly-summary-card {
+    min-height: 125px;
+
+    padding: 22px;
+
+    display: flex;
+    align-items: center;
+    gap: 18px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+
+    box-shadow:
+        0 2px 5px rgba(21, 38, 77, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.anomaly-summary-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 24px rgba(21, 38, 77, 0.06);
+}
+
+
+/* =========================================================
+   SUMMARY ICONS
+========================================================= */
+
+.summary-icon {
+    width: 54px;
+    height: 54px;
+
+    flex: 0 0 54px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 13px;
+}
+
+.summary-icon-normal {
+    color: #38aeb2;
+    background: #e8f7f7;
+}
+
+.summary-icon-medium {
+    color: #36adb1;
+    background: #e8f7f7;
+}
+
+.summary-icon-high {
+    color: #e79719;
+    background: #fff4e2;
+}
+
+.summary-icon-extreme {
+    color: #ce3d62;
+    background: #fbecef;
+}
+
+
+/* =========================================================
+   SUMMARY CONTENT
+========================================================= */
+
+.summary-content {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+}
+
+.summary-label {
+    color: #7383a2;
+    font-size: 14px;
+    line-height: 1.3;
+}
+
+.summary-content strong {
+    margin-top: 4px;
+
+    color: #12254c;
+
+    font-size: 27px;
+    line-height: 1.15;
+    font-weight: 750;
+}
+
+.summary-content small {
+    margin-top: 5px;
+
+    color: #91a0b9;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.anomaly-error {
+    width: 100%;
+    box-sizing: border-box;
+
+    margin-bottom: 26px;
+    padding: 18px 22px;
+
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    border: 1px solid #f5bfc8;
+    border-radius: 15px;
+
+    background: #fff4f5;
+    color: #c93655;
+}
+
+.error-icon {
+    width: 30px;
+    height: 30px;
+
+    flex: 0 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.anomaly-error strong {
+    display: block;
+
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.anomaly-error p {
+    margin: 5px 0 0;
+
+    color: #d35b70;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   DATA CARD
+========================================================= */
+
+.anomaly-data-card {
+    width: 100%;
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e1e7f0;
+    border-radius: 17px;
+
+    box-shadow:
+        0 2px 6px rgba(21, 38, 77, 0.025);
+}
+
+
+/* =========================================================
+   DATA HEADER
+========================================================= */
+
+.data-card-header {
+    min-height: 92px;
+
+    padding: 22px 26px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.data-card-header h2 {
+    margin: 0;
+
+    color: #152950;
+
+    font-size: 20px;
+    font-weight: 720;
+}
+
+.data-card-header p {
+    margin: 6px 0 0;
+
+    color: #8795ad;
+
+    font-size: 13px;
+}
+
+.record-count {
+    color: #8795ad;
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   FILTERS
+========================================================= */
+
+.anomaly-filters {
+    padding: 16px 26px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    background: #fbfcfe;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.search-box {
+    width: 390px;
+    height: 46px;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 0 14px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5ef;
+    border-radius: 11px;
+
+    color: #8a98b0;
+}
+
+.search-box:focus-within {
+    border-color: #8bd8d4;
+
+    box-shadow:
+        0 0 0 3px rgba(67, 188, 188, 0.1);
+}
+
+.search-box input {
+    width: 100%;
+
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #26395f;
+
+    font-size: 14px;
+}
+
+.search-box input::placeholder {
+    color: #9aa7bb;
+}
+
+.severity-select {
+    height: 46px;
+    min-width: 155px;
+
+    padding: 0 38px 0 14px;
+
+    border: 1px solid #dfe5ef;
+    border-radius: 11px;
+
+    background: #ffffff;
+
+    color: #60718f;
+
+    font-size: 14px;
+
+    outline: none;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.anomaly-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.anomaly-table {
+    width: 100%;
+    min-width: 900px;
+
+    border-collapse: collapse;
+}
+
+.anomaly-table thead {
+    background: #fbfcfe;
+}
+
+.anomaly-table th {
+    padding: 14px 18px;
+
+    text-align: left;
+
+    color: #8492aa;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    border-bottom: 1px solid #edf0f5;
+}
+
+.anomaly-table td {
+    padding: 17px 18px;
+
+    color: #586a89;
+
+    font-size: 13px;
+
+    border-bottom: 1px solid #f0f2f6;
+
+    vertical-align: middle;
+}
+
+.anomaly-table tbody tr:hover {
+    background: #fafcfe;
+}
+
+.anomaly-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+/* =========================================================
+   TIME
+========================================================= */
+
+.time-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    white-space: nowrap;
+
+    color: #657695;
+}
+
+.time-cell svg {
+    color: #9aa8bc;
+}
+
+
+/* =========================================================
+   LOCATION
+========================================================= */
+
+.location-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.location-cell > svg {
+    color: #37aeb1;
+}
+
+.location-cell div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.location-cell strong {
+    color: #26395f;
+    font-size: 13px;
+}
+
+.location-cell span {
+    color: #8c9ab0;
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   TYPE
+========================================================= */
+
+.type-text {
+    color: #33486d;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   SEVERITY
+========================================================= */
+
+.severity-badge {
+    display: inline-flex;
+    align-items: center;
+
+    min-width: 72px;
+
+    justify-content: center;
+
+    padding: 6px 10px;
+
+    border-radius: 20px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-transform: capitalize;
+}
+
+.severity-normal {
+    color: #258e91;
+    background: #e7f7f6;
+}
+
+.severity-medium {
+    color: #248e91;
+    background: #e7f7f6;
+}
+
+.severity-high {
+    color: #ce8211;
+    background: #fff3dc;
+}
+
+.severity-extreme {
+    color: #c33559;
+    background: #fbe8ed;
+}
+
+
+/* =========================================================
+   AGREEMENT
+========================================================= */
+
+.agreement-badge {
+    color: #5e708f;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.anomaly-loading {
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #8291aa;
+
+    font-size: 14px;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.anomaly-empty {
+    min-height: 280px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 40px;
+
+    text-align: center;
+
+    color: #9aa7ba;
+}
+
+.anomaly-empty svg {
+    margin-bottom: 10px;
+    color: #b2bdcc;
+}
+
+.anomaly-empty h3 {
+    margin: 0;
+
+    color: #526482;
+
+    font-size: 17px;
+}
+
+.anomaly-empty p {
+    margin: 7px 0 0;
+
+    color: #95a2b7;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+.spin {
+    animation: anomaly-spin 0.9s linear infinite;
+}
+
+@keyframes anomaly-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .anomaly-summary-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+
+@media (max-width: 768px) {
+
+    .anomalies-page {
+        padding: 22px 16px 40px;
+    }
+
+    .anomalies-header {
+        flex-direction: column;
+    }
+
+    .anomalies-header-actions {
+        width: 100%;
+    }
+
+    .live-data-badge,
+    .refresh-btn {
+        flex: 1;
+    }
+
+    .anomaly-summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .anomaly-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .severity-select {
+        width: 100%;
+    }
+
+}

@@ -1,0 +1,353 @@
+.marine-anomaly-v2 {
+    width: 100%;
+    min-height: 330px;
+
+    padding: 28px 32px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe6ef;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 6px 20px rgba(15, 35, 70, 0.045);
+
+    font-family: inherit;
+
+    color: #0b2d61;
+}
+
+
+/* HEADER */
+
+.marine-anomaly-v2-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 30px;
+}
+
+.marine-anomaly-v2-title {
+    margin-bottom: 7px;
+
+    color: #7185a1;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.6px;
+}
+
+.marine-anomaly-v2-total {
+    color: #0a2f68;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+}
+
+.marine-anomaly-v2-subtitle {
+    margin-top: 5px;
+
+    color: #8494aa;
+
+    font-size: 13px;
+}
+
+
+/* ICON */
+
+.marine-anomaly-v2-icon {
+    width: 52px;
+    height: 52px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #fdebef;
+
+    color: #d43b68;
+}
+
+
+/* ITEM */
+
+.marine-anomaly-v2-item {
+    width: 100%;
+
+    margin-bottom: 24px;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.marine-anomaly-v2-item:last-child {
+    margin-bottom: 0;
+}
+
+.marine-anomaly-v2-item:hover {
+    transform: translateX(3px);
+}
+
+
+/* ITEM HEADER */
+
+.marine-anomaly-v2-item-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 9px;
+}
+
+
+/* NAME */
+
+.marine-anomaly-v2-name {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #526984;
+
+    font-size: 14px;
+
+    font-weight: 600;
+}
+
+
+/* COUNT */
+
+.marine-anomaly-v2-count {
+    color: #0b326c;
+
+    font-size: 14px;
+
+    font-weight: 800;
+}
+
+
+/* DOT */
+
+.marine-anomaly-v2-dot {
+    width: 10px;
+    height: 10px;
+
+    flex-shrink: 0;
+
+    display: inline-block;
+
+    border-radius: 50%;
+}
+
+.marine-anomaly-v2-dot.medium {
+    background: #43b2b3;
+
+    box-shadow:
+        0 0 0 4px rgba(67, 178, 179, 0.10);
+}
+
+.marine-anomaly-v2-dot.high {
+    background: #ee9c18;
+
+    box-shadow:
+        0 0 0 4px rgba(238, 156, 24, 0.10);
+}
+
+.marine-anomaly-v2-dot.extreme {
+    background: #d13a68;
+
+    box-shadow:
+        0 0 0 4px rgba(209, 58, 104, 0.10);
+}
+
+
+/* PROGRESS */
+
+.marine-anomaly-v2-bar {
+    width: 100%;
+
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #edf1f5;
+}
+
+.marine-anomaly-v2-fill {
+    height: 100%;
+
+    border-radius: 999px;
+
+    transition:
+        width 0.8s ease;
+}
+
+.marine-anomaly-v2-fill.medium {
+    background: #43b2b3;
+}
+
+.marine-anomaly-v2-fill.high {
+    background: #ee9c18;
+}
+
+.marine-anomaly-v2-fill.extreme {
+    background: #d13a68;
+}
+
+
+/* PERCENTAGE */
+
+.marine-anomaly-v2-bottom {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-top: 7px;
+}
+
+.marine-anomaly-v2-bottom span:first-child {
+    color: #7287a3;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.marine-anomaly-v2-bottom span:last-child {
+    color: #a0adbd;
+
+    font-size: 11px;
+}
+
+
+/* LOADING */
+
+.marine-anomaly-loading {
+    min-height: 270px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    color: #7185a1;
+
+    font-size: 13px;
+}
+
+.marine-anomaly-spinner {
+    animation:
+        marine-anomaly-spin 1s linear infinite;
+}
+
+@keyframes marine-anomaly-spin {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ERROR */
+
+.marine-anomaly-error {
+    min-height: 270px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    color: #b23b58;
+}
+
+.marine-anomaly-error > div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+}
+
+.marine-anomaly-error strong {
+    font-size: 13px;
+}
+
+.marine-anomaly-error span {
+    color: #8b98aa;
+
+    font-size: 11px;
+}
+
+.marine-anomaly-error button {
+    padding: 8px 12px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #d13a68;
+
+    color: #ffffff;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    .marine-anomaly-v2 {
+        padding: 22px;
+    }
+
+    .marine-anomaly-v2-total {
+        font-size: 28px;
+    }
+
+    .marine-anomaly-v2-icon {
+        width: 46px;
+        height: 46px;
+    }
+}

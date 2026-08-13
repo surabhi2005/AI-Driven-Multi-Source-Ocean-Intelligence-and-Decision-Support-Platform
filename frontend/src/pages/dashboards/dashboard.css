@@ -1,0 +1,2167 @@
+/* =========================================================
+   MARINE USER DASHBOARD
+   OCEAN INTELLIGENCE
+   Complete Dashboard Styling
+========================================================= */
+
+
+/* =========================================================
+   GLOBAL
+========================================================= */
+
+.marine-dashboard {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+
+    padding: 32px 28px 70px;
+
+    box-sizing: border-box;
+
+    background: #f5f7fb;
+
+    color: #172554;
+
+    font-family: inherit;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.dashboard-header {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 30px;
+
+    margin-bottom: 38px;
+
+    box-sizing: border-box;
+}
+
+.dashboard-header-left {
+    min-width: 0;
+}
+
+.dashboard-eyebrow {
+    margin-bottom: 8px;
+
+    color: #36a5a5;
+
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    line-height: 1.2;
+}
+
+.dashboard-header h1 {
+    margin: 0;
+
+    color: #102b5c;
+
+    font-size: 34px;
+    font-weight: 750;
+
+    line-height: 1.2;
+
+    letter-spacing: -1px;
+}
+
+.dashboard-header p {
+    margin: 8px 0 0;
+
+    color: #7a8aa3;
+
+    font-size: 14px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   HEADER ACTIONS
+========================================================= */
+
+.dashboard-header-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+.live-indicator {
+    display: inline-flex;
+
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 14px;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e8f0;
+
+    color: #35a5a4;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    white-space: nowrap;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #83ddd6;
+
+    box-shadow:
+        0 0 0 4px rgba(131, 221, 214, 0.18);
+}
+
+.refresh-button {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    min-height: 40px;
+
+    padding: 0 14px;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    border: 1px solid #e3e8f0;
+
+    color: #65748c;
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 550;
+
+    cursor: pointer;
+
+    transition: all 0.2s ease;
+}
+
+.refresh-button:hover:not(:disabled) {
+    background: #fbfcfe;
+
+    border-color: #cfd7e4;
+
+    transform: translateY(-1px);
+}
+
+.refresh-button:disabled {
+    opacity: 0.7;
+
+    cursor: default;
+}
+
+.spin {
+    animation: dashboard-spin 0.9s linear infinite;
+}
+
+@keyframes dashboard-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================================
+   ERROR
+========================================================= */
+
+.dashboard-error {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+
+    padding: 15px 18px;
+
+    border-radius: 12px;
+
+    background: #fff7f7;
+
+    border: 1px solid #f2d4d4;
+
+    color: #8e3030;
+}
+
+.dashboard-error-content {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.dashboard-error strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.dashboard-error span {
+    font-size: 12px;
+
+    color: #a35d5d;
+}
+
+.dashboard-error button {
+    flex-shrink: 0;
+
+    padding: 8px 14px;
+
+    border: none;
+
+    border-radius: 8px;
+
+    background: #8e3030;
+
+    color: #ffffff;
+
+    font-family: inherit;
+
+    font-size: 11px;
+    font-weight: 650;
+
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   SECTIONS
+========================================================= */
+
+.dashboard-section {
+    width: 100%;
+
+    margin-top: 34px;
+}
+
+.dashboard-first-section {
+    margin-top: 0;
+}
+
+.section-header {
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 16px;
+}
+
+.section-header h3 {
+    margin: 0;
+
+    color: #102b5c;
+
+    font-size: 18px;
+    font-weight: 720;
+
+    line-height: 1.3;
+}
+
+.section-header p {
+    margin: 5px 0 0;
+
+    color: #8795aa;
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+.section-action {
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    color: #4e1f6e;
+
+    font-family: inherit;
+
+    font-size: 12px;
+    font-weight: 650;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+}
+
+.section-action:hover {
+    color: #36a5a5;
+}
+
+
+/* =========================================================
+   KPI GRID
+========================================================= */
+
+.stats-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    gap: 16px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   KPI CARD
+========================================================= */
+
+.stat-card {
+    min-width: 0;
+
+    padding: 20px;
+
+    box-sizing: border-box;
+
+    background: #ffffff !important;
+
+    border: 1px solid #e2e7ef;
+
+    border-radius: 17px;
+
+    box-shadow:
+        0 3px 12px rgba(20, 35, 70, 0.025);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 12px 30px rgba(30, 45, 90, 0.08);
+}
+
+.stat-card-top {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    margin-bottom: 16px;
+}
+
+
+/* =========================================================
+   KPI ICON
+========================================================= */
+
+.stat-icon {
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 11px;
+}
+
+.stat-icon.observations {
+    background: rgba(78, 31, 110, 0.09);
+
+    color: #4e1f6e;
+}
+
+.stat-icon.sources {
+    background: rgba(69, 169, 169, 0.12);
+
+    color: #299b99;
+}
+
+.stat-icon.anomalies {
+    background: rgba(69, 169, 169, 0.12);
+
+    color: #299b99;
+}
+
+.stat-icon.high {
+    background: rgba(245, 166, 35, 0.13);
+
+    color: #c27a0f;
+}
+
+.stat-icon.extreme {
+    background: rgba(203, 60, 98, 0.10);
+
+    color: #b83d5d;
+}
+
+.stat-icon.quality {
+    background: rgba(152, 232, 222, 0.25);
+
+    color: #238b89;
+}
+
+
+/* =========================================================
+   KPI TREND
+========================================================= */
+
+.stat-trend {
+    padding: 5px 7px;
+
+    border-radius: 7px;
+
+    background: rgba(69, 169, 169, 0.09) !important;
+
+    color: #299b99 !important;
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+    line-height: 1;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   KPI VALUE
+========================================================= */
+
+.stat-card .stat-value {
+    margin: 0;
+
+    color: #102b5c !important;
+
+    font-size: 25px;
+
+    font-weight: 750;
+
+    line-height: 1.15;
+
+    letter-spacing: -0.6px;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+
+
+/* =========================================================
+   KPI TITLE
+========================================================= */
+
+.stat-card .stat-title {
+    margin-top: 6px;
+
+    color: #334155 !important;
+
+    font-size: 12px;
+
+    font-weight: 650;
+
+    line-height: 1.35;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+
+
+/* =========================================================
+   KPI SUBTITLE
+========================================================= */
+
+.stat-card .stat-subtitle {
+    margin-top: 5px;
+
+    color: #64748b !important;
+
+    font-size: 10px;
+
+    font-weight: 500;
+
+    line-height: 1.4;
+
+    opacity: 1 !important;
+
+    visibility: visible !important;
+}
+
+
+/* =========================================================
+   ANALYTICS GRID
+========================================================= */
+
+.analytics-grid {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.08fr)
+        minmax(0, 0.92fr);
+
+    gap: 24px;
+
+    width: 100%;
+
+    align-items: stretch;
+}
+
+.analytics-grid > * {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SEA SURFACE TEMPERATURE CARD
+========================================================= */
+
+.ocean-trend-card {
+    position: relative;
+
+    min-height: 330px;
+
+    padding: 28px 32px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5ee;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(20, 35, 70, 0.035);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   SST HEADER
+========================================================= */
+
+.ocean-trend-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+.ocean-trend-label {
+    margin-bottom: 8px;
+
+    color: #7186a3;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.ocean-trend-value {
+    margin: 0 0 6px;
+
+    color: #102f63;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.8px;
+}
+
+.ocean-trend-subtitle {
+    color: #8291a8;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   SST LIVE BADGE
+========================================================= */
+
+.ocean-trend-live {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 8px 11px;
+
+    border-radius: 10px;
+
+    background: #eaf8f7;
+
+    color: #299b99;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    white-space: nowrap;
+}
+
+.ocean-trend-live-dot {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #4cc8c1;
+}
+
+
+/* =========================================================
+   SST CHART CONTENT
+========================================================= */
+
+.ocean-trend-chart {
+    position: relative;
+
+    min-height: 215px;
+
+    margin-top: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+}
+
+.temperature-chart {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 25px;
+}
+
+.temperature-icon {
+    width: 62px;
+    height: 62px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 18px;
+
+    background: #e8f8f7;
+
+    color: #28aaa7;
+}
+
+.temperature-current {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 5px;
+}
+
+.temperature-current span {
+    color: #8291a8;
+
+    font-size: 13px;
+}
+
+.temperature-current strong {
+    color: #102f63;
+
+    font-size: 28px;
+
+    font-weight: 800;
+}
+
+.temperature-empty {
+    color: #8291a8;
+
+    font-size: 14px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   OPTIONAL SST ANOMALY
+========================================================= */
+
+.sst-anomaly-section {
+    margin-top: 34px;
+}
+
+.sst-anomaly-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 9px;
+}
+
+.sst-anomaly-label {
+    color: #60728c;
+
+    font-size: 13px;
+}
+
+.sst-anomaly-value {
+    color: #102f63;
+
+    font-size: 14px;
+
+    font-weight: 750;
+}
+
+.sst-anomaly-bar {
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #edf1f5;
+}
+
+.sst-anomaly-fill {
+    height: 100%;
+
+    border-radius: 999px;
+
+    background: #45b3b5;
+}
+
+.sst-anomaly-note {
+    margin-top: 10px;
+
+    color: #8a98ad;
+
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   ANOMALY DISTRIBUTION CARD
+========================================================= */
+
+.anomaly-distribution-card {
+    position: relative;
+
+    min-height: 330px;
+
+    padding: 28px 32px;
+
+    box-sizing: border-box;
+
+    background: #ffffff;
+
+    border: 1px solid #dfe5ee;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 4px 14px rgba(20, 35, 70, 0.035);
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   ANOMALY HEADER
+========================================================= */
+
+.anomaly-card-header {
+    display: flex;
+
+    align-items: flex-start;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 28px;
+}
+
+.anomaly-card-eyebrow {
+    margin-bottom: 7px;
+
+    color: #7186a3;
+
+    font-size: 11px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    text-transform: uppercase;
+}
+
+.anomaly-total {
+    margin: 0 0 5px;
+
+    color: #102f63;
+
+    font-size: 32px;
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.8px;
+}
+
+.anomaly-subtitle {
+    color: #8291a8;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   ANOMALY ICON
+========================================================= */
+
+.anomaly-header-icon {
+    width: 54px;
+    height: 54px;
+
+    flex-shrink: 0;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 14px;
+
+    background: #fdecef;
+
+    color: #d43d69;
+}
+
+
+/* =========================================================
+   ANOMALY LIST
+========================================================= */
+
+.anomaly-distribution-list {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 22px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   ANOMALY ITEM
+========================================================= */
+
+.anomaly-item {
+    width: 100%;
+
+    transition:
+        transform 0.2s ease;
+}
+
+.anomaly-item:hover {
+    transform: translateX(2px);
+}
+
+
+/* =========================================================
+   ANOMALY HEADER ROW
+========================================================= */
+
+.anomaly-item-header {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 9px;
+}
+
+.anomaly-name {
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    color: #405875 !important;
+
+    font-size: 14px;
+
+    font-weight: 550;
+
+    line-height: 1.3;
+}
+
+.anomaly-item-header strong {
+    color: #102f63 !important;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    line-height: 1;
+}
+
+
+/* =========================================================
+   ANOMALY DOTS
+========================================================= */
+
+.anomaly-dot {
+    width: 11px;
+    height: 11px;
+
+    flex-shrink: 0;
+
+    display: inline-block;
+
+    border-radius: 50%;
+}
+
+.anomaly-dot.medium {
+    background: #45b3b5;
+
+    box-shadow:
+        0 0 0 3px rgba(69, 179, 181, 0.10);
+}
+
+.anomaly-dot.high {
+    background: #f0a020;
+
+    box-shadow:
+        0 0 0 3px rgba(240, 160, 32, 0.10);
+}
+
+.anomaly-dot.extreme {
+    background: #d43d69;
+
+    box-shadow:
+        0 0 0 3px rgba(212, 61, 105, 0.10);
+}
+
+
+/* =========================================================
+   ANOMALY PROGRESS
+========================================================= */
+
+.anomaly-progress {
+    width: 100%;
+
+    height: 8px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #edf1f5;
+}
+
+.anomaly-progress-fill {
+    height: 100%;
+
+    border-radius: 999px;
+
+    transition:
+        width 0.7s ease;
+}
+
+.anomaly-progress-fill.medium {
+    background: #45b3b5;
+}
+
+.anomaly-progress-fill.high {
+    background: #f0a020;
+}
+
+.anomaly-progress-fill.extreme {
+    background: #d43d69;
+}
+
+
+/* =========================================================
+   ANOMALY PERCENTAGE
+========================================================= */
+
+.anomaly-percentage {
+    margin-top: 7px;
+
+    color: #8795aa;
+
+    font-size: 11px;
+
+    font-weight: 500;
+
+    text-align: right;
+}
+
+
+/* =========================================================
+   DATA QUALITY
+========================================================= */
+
+.quality-icon {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(152, 232, 222, 0.25);
+
+    color: #258888;
+}
+
+.quality-progress {
+    height: 8px;
+
+    margin-top: 28px;
+
+    overflow: hidden;
+
+    border-radius: 999px;
+
+    background: #eff0f4;
+}
+
+.quality-progress-fill {
+    height: 100%;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #4e1f6e,
+            #45a9a9,
+            #98e8de
+        );
+
+    transition: width 0.5s ease;
+}
+
+.quality-stats {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap: 12px;
+
+    margin-top: 22px;
+}
+
+.quality-stats div {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    color: #7c8799;
+
+    font-size: 10px;
+}
+
+.quality-stats svg {
+    color: #45a9a9;
+}
+
+.quality-stats strong {
+    color: #172554;
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   INTELLIGENCE INSIGHT
+========================================================= */
+
+.insight-card {
+    position: relative;
+
+    min-height: 300px;
+
+    padding: 28px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #4e1f6e,
+            #3e3e75
+        );
+
+    color: #ffffff;
+}
+
+.insight-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 210px;
+    height: 210px;
+
+    right: -80px;
+    bottom: -90px;
+
+    border: 36px solid rgba(152, 232, 222, 0.08);
+
+    border-radius: 50%;
+
+    pointer-events: none;
+}
+
+.insight-top {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+}
+
+.insight-icon {
+    width: 36px;
+    height: 36px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 10px;
+
+    background: rgba(152, 232, 222, 0.12);
+
+    color: #98e8de;
+}
+
+.insight-top span {
+    color: #98e8de;
+
+    font-size: 9px;
+
+    font-weight: 750;
+
+    letter-spacing: 1.5px;
+}
+
+.insight-card h3 {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 390px;
+
+    margin: 28px 0 0;
+
+    color: #ffffff !important;
+
+    font-size: 21px;
+
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.insight-card p {
+    position: relative;
+
+    z-index: 2;
+
+    max-width: 430px;
+
+    margin: 12px 0 0;
+
+    color: rgba(255, 255, 255, 0.76) !important;
+
+    font-size: 12px;
+
+    line-height: 1.7;
+}
+
+.insight-button {
+    position: relative;
+
+    z-index: 3;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: 25px;
+
+    padding: 11px 15px;
+
+    border: none;
+
+    border-radius: 9px;
+
+    background: #98e8de;
+
+    color: #3e3e75;
+
+    font-family: inherit;
+
+    font-size: 10px;
+
+    font-weight: 750;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        background 0.2s ease;
+}
+
+.insight-button:hover {
+    transform: translateY(-2px);
+
+    background: #b0eee7;
+}
+
+
+/* =========================================================
+   OCEAN MAP
+========================================================= */
+
+.map-preview {
+    position: relative;
+
+    width: 100%;
+
+    height: 400px;
+
+    margin-top: 16px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            circle at 22% 30%,
+            rgba(92, 197, 195, 0.22),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 78% 68%,
+            rgba(101, 64, 145, 0.28),
+            transparent 36%
+        ),
+        linear-gradient(
+            135deg,
+            #25244f 0%,
+            #35376f 50%,
+            #28466d 100%
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.10);
+
+    box-shadow:
+        0 10px 30px rgba(32, 38, 82, 0.12);
+}
+
+
+/* =========================================================
+   MAP GRID
+========================================================= */
+
+.map-grid {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    opacity: 0.15;
+
+    pointer-events: none;
+
+    background-image:
+        linear-gradient(
+            rgba(160, 220, 220, 0.35) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(160, 220, 220, 0.35) 1px,
+            transparent 1px
+        );
+
+    background-size: 52px 52px;
+}
+
+
+/* =========================================================
+   MAP CONTENT
+========================================================= */
+
+.map-content {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    color: #ffffff !important;
+
+    z-index: 5;
+}
+
+
+/* =========================================================
+   MAP TITLE
+========================================================= */
+
+.map-title {
+    position: absolute;
+
+    top: 25px;
+    left: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    margin: 0;
+
+    padding: 0;
+
+    color: #ffffff !important;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+
+    z-index: 20;
+}
+
+.map-title span {
+    color: #ffffff !important;
+
+    opacity: 1 !important;
+}
+
+.map-title svg {
+    flex-shrink: 0;
+
+    color: #ffffff !important;
+
+    stroke: #ffffff !important;
+}
+
+
+/* =========================================================
+   MAP STATUS
+========================================================= */
+
+.map-status {
+    position: absolute;
+
+    top: 22px;
+    right: 25px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 8px 13px;
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    background: rgba(255, 255, 255, 0.10);
+
+    backdrop-filter: blur(10px);
+
+    color: #ffffff !important;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    z-index: 20;
+}
+
+.map-status-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #8fe5db;
+
+    box-shadow:
+        0 0 0 4px rgba(143, 229, 219, 0.15),
+        0 0 10px rgba(143, 229, 219, 0.75);
+}
+
+
+/* =========================================================
+   OPEN OCEAN MAP BUTTON
+========================================================= */
+
+.map-open-button {
+    position: absolute;
+
+    top: 82px;
+    left: 28px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    min-width: 160px;
+
+    height: 44px;
+
+    padding: 0 17px;
+
+    border: none;
+
+    border-radius: 11px;
+
+    background: #91e4da;
+
+    color: #253965 !important;
+
+    font-family: inherit;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    z-index: 25;
+
+    box-shadow:
+        0 7px 18px rgba(0, 0, 0, 0.12);
+
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.map-open-button:hover {
+    background: #a9ebe3;
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.17);
+}
+
+.map-open-button svg {
+    color: #253965 !important;
+
+    stroke: #253965 !important;
+}
+
+
+/* =========================================================
+   MAP POINTS
+========================================================= */
+
+.map-point {
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    z-index: 8;
+
+    border-radius: 50%;
+
+    background: #98e8de;
+
+    box-shadow:
+        0 0 0 5px rgba(152, 232, 222, 0.12),
+        0 0 18px rgba(152, 232, 222, 0.85);
+
+    animation:
+        map-pulse 2.5s infinite;
+}
+
+.map-point.anomaly {
+    background: #45a9a9;
+
+    box-shadow:
+        0 0 0 5px rgba(69, 169, 169, 0.15),
+        0 0 18px rgba(69, 169, 169, 0.85);
+}
+
+.map-point.high {
+    background: #e49a26;
+
+    box-shadow:
+        0 0 0 5px rgba(228, 154, 38, 0.15),
+        0 0 18px rgba(228, 154, 38, 0.85);
+}
+
+.map-point.extreme {
+    background: #d9576c;
+
+    box-shadow:
+        0 0 0 5px rgba(217, 87, 108, 0.15),
+        0 0 18px rgba(217, 87, 108, 0.85);
+}
+
+.point-one {
+    top: 36%;
+    left: 31%;
+}
+
+.point-two {
+    top: 54%;
+    left: 45%;
+}
+
+.point-three {
+    top: 42%;
+    left: 61%;
+}
+
+.point-four {
+    top: 61%;
+    left: 72%;
+}
+
+.point-five {
+    top: 69%;
+    left: 38%;
+}
+
+.point-six {
+    top: 28%;
+    left: 77%;
+}
+
+
+/* =========================================================
+   MAP PULSE
+========================================================= */
+
+@keyframes map-pulse {
+
+    0% {
+        box-shadow:
+            0 0 0 0 rgba(152, 232, 222, 0.38);
+    }
+
+    70% {
+        box-shadow:
+            0 0 0 13px rgba(152, 232, 222, 0);
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 0 rgba(152, 232, 222, 0);
+    }
+}
+
+
+/* =========================================================
+   MAP LEGEND
+========================================================= */
+
+.map-legend {
+    position: absolute;
+
+    left: 28px;
+    bottom: 24px;
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    padding: 12px 16px;
+
+    border-radius: 12px;
+
+    background: rgba(20, 25, 55, 0.92) !important;
+
+    border: 1px solid rgba(255, 255, 255, 0.14);
+
+    backdrop-filter: blur(10px);
+
+    color: #ffffff !important;
+
+    box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.legend-item {
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    color: #ffffff !important;
+
+    font-size: 11px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+.legend-item span {
+    color: #ffffff !important;
+
+    opacity: 1 !important;
+}
+
+.legend-dot {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+}
+
+.legend-dot.normal {
+    background: #98e8de;
+}
+
+.legend-dot.anomaly {
+    background: #45a9a9;
+}
+
+.legend-dot.high {
+    background: #e49a26;
+}
+
+.legend-dot.extreme {
+    background: #d9576c;
+}
+
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.dashboard-loading {
+    width: 100%;
+
+    min-height: 250px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    color: #8793a8;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.dashboard-empty {
+    min-height: 220px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: #8793a8;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   BUTTON RESET
+========================================================= */
+
+.marine-dashboard button {
+    font-family: inherit;
+}
+
+.marine-dashboard button:focus-visible {
+    outline: 2px solid #45b3b5;
+
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - 1250PX
+========================================================= */
+
+@media (max-width: 1250px) {
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - 1050PX
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ocean-trend-card,
+    .anomaly-distribution-card {
+        min-height: 340px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - 850PX
+========================================================= */
+
+@media (max-width: 850px) {
+
+    .dashboard-header {
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .dashboard-header-actions {
+        width: 100%;
+    }
+
+    .stats-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .map-preview {
+        height: 370px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - 650PX
+========================================================= */
+
+@media (max-width: 650px) {
+
+    .marine-dashboard {
+        padding:
+            26px
+            18px
+            55px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 29px;
+    }
+
+    .dashboard-header p {
+        font-size: 13px;
+    }
+
+    .dashboard-header-actions {
+        flex-wrap: wrap;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr 1fr;
+
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 17px;
+    }
+
+    .analytics-grid {
+        gap: 16px;
+    }
+
+    .ocean-trend-card,
+    .anomaly-distribution-card {
+        padding: 23px;
+
+        border-radius: 18px;
+    }
+
+    .ocean-trend-value,
+    .anomaly-total {
+        font-size: 28px;
+    }
+
+    .map-preview {
+        height: 350px;
+
+        border-radius: 18px;
+    }
+
+    .map-title {
+        top: 20px;
+
+        left: 20px;
+
+        font-size: 14px;
+    }
+
+    .map-status {
+        top: 18px;
+
+        right: 18px;
+
+        padding:
+            7px
+            10px;
+
+        font-size: 10px;
+    }
+
+    .map-open-button {
+        top: 68px;
+
+        left: 20px;
+    }
+
+    .map-legend {
+        left: 18px;
+
+        bottom: 18px;
+
+        gap: 12px;
+
+        flex-wrap: wrap;
+
+        max-width:
+            calc(100% - 36px);
+
+        padding:
+            9px
+            12px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - 480PX
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .marine-dashboard {
+        padding:
+            22px
+            14px
+            45px;
+    }
+
+    .dashboard-header {
+        margin-bottom: 28px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 25px;
+    }
+
+    .dashboard-header-actions {
+        flex-direction: row;
+
+        align-items: center;
+
+        flex-wrap: wrap;
+    }
+
+    .live-indicator,
+    .refresh-button {
+        width: fit-content;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        align-items: flex-start;
+
+        gap: 8px;
+    }
+
+    .section-header h3 {
+        font-size: 17px;
+    }
+
+    .ocean-trend-card,
+    .anomaly-distribution-card {
+        min-height: 330px;
+
+        padding: 20px;
+    }
+
+    .ocean-trend-value,
+    .anomaly-total {
+        font-size: 27px;
+    }
+
+    .anomaly-card-header {
+        margin-bottom: 23px;
+    }
+
+    .anomaly-header-icon {
+        width: 45px;
+        height: 45px;
+
+        border-radius: 12px;
+    }
+
+    .anomaly-distribution-list {
+        gap: 19px;
+    }
+
+    .anomaly-name {
+        font-size: 13px;
+    }
+
+    .anomaly-item-header strong {
+        font-size: 13px;
+    }
+
+    .temperature-chart {
+        flex-direction: column;
+
+        gap: 14px;
+    }
+
+    .ocean-trend-chart {
+        min-height: 190px;
+    }
+
+    .map-preview {
+        height: 310px;
+    }
+
+    .map-title {
+        left: 17px;
+
+        font-size: 13px;
+    }
+
+    .map-status {
+        display: none;
+    }
+
+    .map-open-button {
+        top: 60px;
+
+        left: 17px;
+
+        min-width: 145px;
+
+        height: 41px;
+    }
+
+    .map-legend {
+        left: 14px;
+
+        bottom: 14px;
+
+        gap: 9px;
+
+        font-size: 9px;
+    }
+
+}
+
+
+/* =========================================================
+   VERY SMALL DEVICES
+========================================================= */
+
+@media (max-width: 360px) {
+
+    .marine-dashboard {
+        padding:
+            18px
+            10px
+            35px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 23px;
+    }
+
+    .dashboard-header-actions {
+        align-items: flex-start;
+
+        flex-direction: column;
+    }
+
+    .ocean-trend-card,
+    .anomaly-distribution-card {
+        padding: 18px;
+    }
+
+    .anomaly-card-header {
+        gap: 10px;
+    }
+
+    .anomaly-header-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .map-preview {
+        height: 285px;
+    }
+
+    .map-open-button {
+        min-width: 135px;
+
+        padding: 0 12px;
+    }
+
+}

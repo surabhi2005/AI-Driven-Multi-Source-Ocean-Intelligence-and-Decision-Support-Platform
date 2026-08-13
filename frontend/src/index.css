@@ -1,4 +1,4 @@
-body {
+/* body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
@@ -10,4 +10,736 @@ body {
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
+} */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+:root {
+    --purple: #4E1F6E;
+    --indigo: #3E3E75;
+    --teal: #45A9A9;
+    --mint: #98E8DE;
+
+    --white: #ffffff;
+    --text-dark: #20203a;
+    --muted: #77778d;
+
+    --border: #e4e4ed;
+    --error: #d84b69;
+    --success: #2f9c83;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: #f7f8fc;
+    color: var(--text-dark);
+}
+
+button,
+input,
+select {
+    font-family: inherit;
+}
+
+
+/* =========================================
+   AUTH PAGE
+========================================= */
+
+.auth-page {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: #f7f8fc;
+}
+
+
+/* =========================================
+   LEFT VISUAL SECTION
+========================================= */
+
+.auth-visual {
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            circle at 20% 30%,
+            rgba(69, 169, 169, 0.24),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 80% 80%,
+            rgba(152, 232, 222, 0.12),
+            transparent 30%
+        ),
+        linear-gradient(
+            145deg,
+            #4E1F6E 0%,
+            #3E3E75 48%,
+            #263c70 100%
+        );
+
+    color: white;
+}
+
+
+/* =========================================
+   BRAND
+========================================= */
+
+.brand {
+    position: absolute;
+    top: 42px;
+    left: 52px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    z-index: 5;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(152, 232, 222, 0.6);
+    border-radius: 50%;
+
+    color: var(--mint);
+
+    box-shadow:
+        0 0 0 7px rgba(152, 232, 222, 0.05),
+        0 0 25px rgba(152, 232, 222, 0.25);
+
+    font-size: 15px;
+}
+
+.brand h2 {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 16px;
+    letter-spacing: 3px;
+}
+
+.brand span {
+    display: block;
+
+    margin-top: 2px;
+
+    font-size: 8px;
+    letter-spacing: 3px;
+
+    color: var(--mint);
+}
+
+
+/* =========================================
+   VISUAL CONTENT
+========================================= */
+
+.visual-content {
+    position: relative;
+    z-index: 4;
+
+    max-width: 650px;
+
+    margin-left: 52px;
+    padding-top: 210px;
+    padding-right: 60px;
+}
+
+.eyebrow,
+.form-eyebrow {
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 3px;
+    text-transform: uppercase;
+
+    color: var(--mint);
+}
+
+.visual-content h1 {
+    margin-top: 20px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: clamp(48px, 5vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -3px;
+}
+
+.visual-content h1 span {
+    color: var(--mint);
+}
+
+.visual-description {
+    max-width: 500px;
+
+    margin-top: 28px;
+
+    font-size: 15px;
+    line-height: 1.8;
+
+    color: rgba(255, 255, 255, 0.67);
+}
+
+
+/* =========================================
+   FEATURES
+========================================= */
+
+.feature-list {
+    display: flex;
+    gap: 38px;
+
+    margin-top: 48px;
+}
+
+.feature-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.feature-item span {
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 11px;
+
+    color: var(--mint);
+}
+
+.feature-item p {
+    font-size: 13px;
+
+    color: rgba(255, 255, 255, 0.85);
+}
+
+
+/* =========================================
+   GLOW
+========================================= */
+
+.visual-glow {
+    position: absolute;
+
+    width: 400px;
+    height: 400px;
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    opacity: 0.18;
+}
+
+.glow-one {
+    top: 10%;
+    right: -150px;
+
+    background: var(--mint);
+}
+
+.glow-two {
+    bottom: -200px;
+    left: 20%;
+
+    background: var(--teal);
+}
+
+
+/* =========================================
+   OCEAN WAVES
+========================================= */
+
+.ocean-waves {
+    position: absolute;
+
+    bottom: -100px;
+    left: -5%;
+
+    width: 110%;
+    height: 280px;
+
+    opacity: 0.4;
+}
+
+.wave {
+    position: absolute;
+
+    width: 120%;
+    height: 150px;
+
+    border-radius: 50%;
+
+    border-top: 1px solid rgba(152, 232, 222, 0.35);
+}
+
+.wave-one {
+    transform: rotate(-5deg);
+    top: 40px;
+}
+
+.wave-two {
+    transform: rotate(4deg);
+    top: 80px;
+}
+
+.wave-three {
+    transform: rotate(-2deg);
+    top: 120px;
+}
+
+
+/* =========================================
+   COORDINATES
+========================================= */
+
+.coordinates {
+    position: absolute;
+
+    bottom: 35px;
+    left: 52px;
+    right: 52px;
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: rgba(255, 255, 255, 0.38);
+}
+
+
+/* =========================================
+   RIGHT FORM
+========================================= */
+
+.auth-form-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 50px;
+}
+
+.auth-form-container {
+    width: 100%;
+    max-width: 430px;
+}
+
+
+/* =========================================
+   FORM HEADING
+========================================= */
+
+.form-heading {
+    margin-bottom: 34px;
+}
+
+.form-heading h2 {
+    margin-top: 10px;
+
+    font-family: "Space Grotesk", sans-serif;
+
+    font-size: 42px;
+    letter-spacing: -1.5px;
+
+    color: var(--indigo);
+}
+
+.form-heading p:last-child {
+    margin-top: 8px;
+
+    font-size: 14px;
+
+    color: var(--muted);
+}
+
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+
+    margin-bottom: 8px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    color: var(--indigo);
+}
+
+.input-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+    width: 100%;
+    height: 54px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    outline: none;
+
+    padding: 0 48px;
+
+    font-size: 14px;
+
+    color: var(--text-dark);
+
+    background: white;
+
+    transition: all 0.25s ease;
+}
+
+.input-wrapper input::placeholder {
+    color: #aaaabb;
+}
+
+.input-wrapper input:focus,
+.input-wrapper select:focus {
+    border-color: var(--teal);
+
+    box-shadow:
+        0 0 0 4px rgba(69, 169, 169, 0.10);
+}
+
+.input-icon {
+    position: absolute;
+    left: 18px;
+
+    z-index: 2;
+
+    color: var(--teal);
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 14px;
+
+    border: none;
+    background: transparent;
+
+    color: var(--teal);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.auth-submit {
+    width: 100%;
+    height: 56px;
+
+    margin-top: 8px;
+
+    border: none;
+    border-radius: 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--purple),
+            var(--indigo)
+        );
+
+    color: white;
+
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+
+    box-shadow:
+        0 12px 28px rgba(62, 62, 117, 0.20);
+
+    transition: all 0.25s ease;
+}
+
+.auth-submit span {
+    font-size: 19px;
+    transition: transform 0.2s ease;
+}
+
+.auth-submit:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 16px 32px rgba(62, 62, 117, 0.28);
+}
+
+.auth-submit:hover span {
+    transform: translateX(4px);
+}
+
+.auth-submit:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* =========================================
+   ERROR / SUCCESS
+========================================= */
+
+.auth-error,
+.auth-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 14px;
+
+    margin-bottom: 16px;
+
+    border-radius: 10px;
+
+    font-size: 12px;
+}
+
+.auth-error {
+    background: rgba(216, 75, 105, 0.08);
+    color: var(--error);
+}
+
+.auth-success {
+    background: rgba(47, 156, 131, 0.08);
+    color: var(--success);
+}
+
+.auth-error span,
+.auth-success span {
+    font-weight: 700;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.form-divider {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin: 28px 0;
+}
+
+.form-divider::before,
+.form-divider::after {
+    content: "";
+
+    height: 1px;
+    flex: 1;
+
+    background: var(--border);
+}
+
+.form-divider span {
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: #aaa;
+}
+
+
+/* =========================================
+   SWITCH LOGIN / REGISTER
+========================================= */
+
+.switch-auth {
+    text-align: center;
+
+    font-size: 12px;
+
+    color: var(--muted);
+}
+
+.switch-auth a {
+    margin-left: 6px;
+
+    color: var(--teal);
+
+    font-weight: 700;
+
+    text-decoration: none;
+}
+
+.switch-auth a:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================
+   SECURITY
+========================================= */
+
+.security-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 32px;
+
+    color: #aaa;
+}
+
+.security-note span {
+    color: var(--teal);
+    font-size: 10px;
+}
+
+.security-note p {
+    font-size: 10px;
+}
+
+
+/* =========================================
+   SPINNER
+========================================= */
+
+.spinner {
+    width: 15px;
+    height: 15px;
+
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+
+    border-radius: 50%;
+
+    animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* =========================================
+   MOBILE BRAND
+========================================= */
+
+.mobile-brand {
+    display: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    .auth-page {
+        grid-template-columns: 1fr;
+    }
+
+    .auth-visual {
+        display: none;
+    }
+
+    .auth-form-section {
+        min-height: 100vh;
+
+        padding: 30px 22px;
+    }
+
+    .mobile-brand {
+        display: flex;
+
+        align-items: center;
+        gap: 10px;
+
+        margin-bottom: 45px;
+    }
+
+    .mobile-brand .brand-mark {
+        width: 36px;
+        height: 36px;
+    }
+
+    .mobile-brand strong {
+        font-family: "Space Grotesk", sans-serif;
+
+        color: var(--indigo);
+
+        letter-spacing: 2px;
+    }
+
+    .mobile-brand span {
+        display: block;
+
+        margin-top: 2px;
+
+        font-size: 7px;
+        letter-spacing: 2px;
+
+        color: var(--teal);
+    }
+
+    .form-heading h2 {
+        font-size: 36px;
+    }
+}
+
+
+@media (max-width: 480px) {
+
+    .auth-form-section {
+        padding: 25px 18px;
+    }
+
+    .form-heading h2 {
+        font-size: 32px;
+    }
+
+    .input-wrapper input,
+    .input-wrapper select {
+        height: 52px;
+    }
 }

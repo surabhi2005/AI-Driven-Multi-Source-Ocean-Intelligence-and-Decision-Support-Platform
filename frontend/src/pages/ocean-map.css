@@ -1,0 +1,709 @@
+/* ============================================================
+   OCEAN MAP PAGE
+============================================================ */
+
+.ocean-map-page {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    color: #17244d;
+}
+
+
+/* ============================================================
+   HEADER
+============================================================ */
+
+.ocean-map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 30px;
+    margin-bottom: 26px;
+}
+
+.ocean-map-header-left {
+    min-width: 0;
+}
+
+.ocean-map-eyebrow {
+    color: #45a9a9;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 7px;
+}
+
+.ocean-map-header h1 {
+    margin: 0;
+    color: #17244d;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.ocean-map-header p {
+    margin: 8px 0 0;
+    color: #71809f;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   ACTIONS
+============================================================ */
+
+.ocean-map-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.map-live-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 15px;
+    background: #ffffff;
+    border: 1px solid #e4e7ef;
+    border-radius: 24px;
+    color: #249d9d;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    min-width: 9px;
+    border-radius: 50%;
+    background: #8ee5dc;
+    box-shadow: 0 0 0 5px rgba(142, 229, 220, 0.15);
+}
+
+.map-refresh-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 10px 16px;
+    background: #ffffff;
+    border: 1px solid #e4e7ef;
+    border-radius: 12px;
+    color: #56627e;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.map-refresh-button:hover {
+    border-color: #45a9a9;
+    color: #45a9a9;
+    background: #f8ffff;
+}
+
+.map-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   SUMMARY CARDS
+============================================================ */
+
+.map-summary {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.map-summary-card {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+    padding: 17px 18px;
+    background: #ffffff;
+    border: 1px solid #e4e7ef;
+    border-radius: 14px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.map-summary-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(62, 62, 117, 0.07);
+}
+
+.map-summary-card svg {
+    color: #45a9a9;
+    flex-shrink: 0;
+}
+
+.map-summary-card.high svg {
+    color: #e49a25;
+}
+
+.map-summary-card.extreme svg {
+    color: #c43d62;
+}
+
+.map-summary-card div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+
+.map-summary-card span {
+    color: #8b94a9;
+    font-size: 11px;
+    line-height: 1.3;
+}
+
+.map-summary-card strong {
+    color: #17244d;
+    font-size: 18px;
+    line-height: 1.2;
+}
+
+
+/* ============================================================
+   ERROR
+============================================================ */
+
+.map-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 18px;
+    margin-bottom: 18px;
+    background: #fff4f5;
+    border: 1px solid #f2cbd2;
+    border-radius: 12px;
+    color: #b53655;
+    box-sizing: border-box;
+}
+
+.map-error svg {
+    flex-shrink: 0;
+    margin-top: 1px;
+}
+
+.map-error div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.map-error strong {
+    font-size: 13px;
+    line-height: 1.3;
+}
+
+.map-error span {
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+
+/* ============================================================
+   MAP CARD
+============================================================ */
+
+.ocean-map-card {
+    position: relative;
+    width: 100%;
+    background: #ffffff;
+    border: 1px solid #e4e7ef;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 30px rgba(62, 62, 117, 0.05);
+}
+
+
+/* ============================================================
+   MAP CARD HEADER
+============================================================ */
+
+.map-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 22px;
+    border-bottom: 1px solid #edf0f5;
+    background: #ffffff;
+}
+
+.map-card-header > div:first-child {
+    min-width: 0;
+}
+
+.map-card-header h2 {
+    margin: 0;
+    color: #17244d;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.map-card-header p {
+    margin: 5px 0 0;
+    color: #8a94aa;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.auto-refresh {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #68738d;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.auto-refresh input {
+    width: 15px;
+    height: 15px;
+    accent-color: #4e1f6e;
+    cursor: pointer;
+}
+
+
+/* ============================================================
+   LEAFLET MAP
+============================================================ */
+
+.leaflet-map-wrapper {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    background: #e9eef0;
+}
+
+.leaflet-map {
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* Make Leaflet controls match application UI */
+
+.leaflet-control-zoom {
+    border: none !important;
+    box-shadow: 0 4px 15px rgba(30, 40, 70, 0.12) !important;
+}
+
+.leaflet-control-zoom a {
+    width: 34px !important;
+    height: 34px !important;
+    line-height: 34px !important;
+    color: #4e1f6e !important;
+    background: #ffffff !important;
+    border-color: #e4e7ef !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background: #f5f3f8 !important;
+}
+
+
+/* ============================================================
+   MAP LEGEND
+============================================================ */
+
+.map-legend {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+    z-index: 500;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 145px;
+    padding: 15px 17px;
+
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid #e2e5ec;
+    border-radius: 12px;
+
+    box-shadow: 0 8px 25px rgba(30, 40, 70, 0.12);
+
+    box-sizing: border-box;
+}
+
+.legend-title {
+    color: #17244d;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #59657e;
+    font-size: 12px;
+    line-height: 1.2;
+}
+
+/*
+   IMPORTANT:
+   Each status has a different color.
+*/
+
+.legend-item > span,
+.legend-dot {
+    width: 10px;
+    height: 10px;
+    min-width: 10px;
+    display: inline-block;
+    border-radius: 50%;
+}
+
+/* NORMAL = soft green/cyan */
+.legend-normal,
+.legend-dot.normal {
+    background: #7bd8ce;
+}
+
+/* ANOMALY = teal */
+.legend-anomaly,
+.legend-dot.anomaly {
+    background: #45a9a9;
+}
+
+/* HIGH = orange */
+.legend-high,
+.legend-dot.high {
+    background: #e49a25;
+}
+
+/* EXTREME = red/pink */
+.legend-extreme,
+.legend-dot.extreme {
+    background: #c43d62;
+}
+
+
+/* ============================================================
+   MAP MARKERS
+============================================================ */
+
+/*
+   These classes can be used by your React map markers.
+*/
+
+.map-marker-normal {
+    background: #7bd8ce;
+    border: 2px solid #ffffff;
+}
+
+.map-marker-anomaly {
+    background: #45a9a9;
+    border: 2px solid #ffffff;
+}
+
+.map-marker-high {
+    background: #e49a25;
+    border: 2px solid #ffffff;
+}
+
+.map-marker-extreme {
+    background: #c43d62;
+    border: 2px solid #ffffff;
+}
+
+
+/* ============================================================
+   POPUP
+============================================================ */
+
+.map-popup {
+    min-width: 230px;
+    color: #17244d;
+}
+
+.popup-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #4e1f6e;
+    font-weight: 700;
+    font-size: 13px;
+    padding-bottom: 10px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.popup-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 5px 0;
+    font-size: 12px;
+}
+
+.popup-row span {
+    color: #8a94aa;
+}
+
+.popup-row strong {
+    color: #17244d;
+    text-align: right;
+}
+
+.popup-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #edf0f4;
+    color: #8a94aa;
+    font-size: 10px;
+}
+
+
+/* ============================================================
+   SEVERITY COLORS
+============================================================ */
+
+/* NORMAL */
+.severity-normal {
+    color: #7bd8ce !important;
+}
+
+/* MEDIUM */
+.severity-medium {
+    color: #45a9a9 !important;
+}
+
+/* ANOMALY */
+.severity-anomaly {
+    color: #45a9a9 !important;
+}
+
+/* HIGH */
+.severity-high {
+    color: #e49a25 !important;
+}
+
+/* EXTREME */
+.severity-extreme {
+    color: #c43d62 !important;
+}
+
+
+/* ============================================================
+   LOADING
+============================================================ */
+
+.map-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 400;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    background: rgba(248, 249, 252, 0.72);
+    backdrop-filter: blur(3px);
+
+    color: #4e1f6e;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.spinning {
+    animation: mapSpin 1s linear infinite;
+}
+
+@keyframes mapSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* ============================================================
+   EMPTY STATE
+============================================================ */
+
+.map-empty {
+    position: absolute;
+    inset: 0;
+    z-index: 300;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    color: #7d88a1;
+    text-align: center;
+}
+
+.map-empty strong {
+    color: #17244d;
+    font-size: 14px;
+}
+
+.map-empty span {
+    font-size: 12px;
+}
+
+
+/* ============================================================
+   FOOTER
+============================================================ */
+
+.map-footer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding: 15px 3px 0;
+
+    color: #8b94a9;
+    font-size: 11px;
+}
+
+.map-footer-info div {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.map-footer-info svg {
+    color: #45a9a9;
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   RESPONSIVE
+============================================================ */
+
+@media (max-width: 1200px) {
+
+    .map-summary {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .leaflet-map-wrapper {
+        height: 560px;
+    }
+}
+
+
+@media (max-width: 900px) {
+
+    .ocean-map-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .ocean-map-actions {
+        width: 100%;
+    }
+
+    .map-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .leaflet-map-wrapper {
+        height: 500px;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .ocean-map-header h1 {
+        font-size: 30px;
+    }
+
+    .ocean-map-header p {
+        font-size: 14px;
+    }
+
+    .ocean-map-actions {
+        flex-wrap: wrap;
+    }
+
+    .map-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .map-card-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .auto-refresh {
+        align-self: flex-start;
+    }
+
+    .leaflet-map-wrapper {
+        height: 450px;
+    }
+
+    .map-legend {
+        left: 12px;
+        bottom: 12px;
+    }
+
+    .map-footer-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+
+@media (max-width: 450px) {
+
+    .ocean-map-header h1 {
+        font-size: 26px;
+    }
+
+    .ocean-map-actions {
+        width: 100%;
+    }
+
+    .map-live-status,
+    .map-refresh-button {
+        flex: 1;
+    }
+
+    .leaflet-map-wrapper {
+        height: 400px;
+    }
+}
