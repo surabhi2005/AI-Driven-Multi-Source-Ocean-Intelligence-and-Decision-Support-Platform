@@ -14,7 +14,10 @@ import {
     Map,
     RefreshCw,
     Activity,
-    UserRound
+    UserRound,
+    AlertTriangle,
+    Clock,
+    MapPin
 } from "lucide-react";
 
 import StatCard from "../../components/dashboard/StatCard";
@@ -90,6 +93,8 @@ const MarineUserDashboard = () => {
     const [error, setError] = useState("");
 
     const [lastUpdated, setLastUpdated] = useState(null);
+
+    const [activeAlerts, setActiveAlerts] = useState([]);
 
 
     /* =====================================================
@@ -373,6 +378,36 @@ const MarineUserDashboard = () => {
         []
     );
 
+    const loadActiveAlerts = useCallback(async () => {
+        const token = getToken();
+
+        if (!token) return;
+
+        try {
+            const response = await fetch(
+                `${API_BASE}/api/authority/active-alerts?limit=10`,
+                {
+                    method: "GET",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: "application/json"
+                    }
+                }
+            );
+
+            if (!response.ok) return;
+
+            const result = await response.json();
+            if (result.success) {
+                setActiveAlerts(
+                    Array.isArray(result.alerts) ? result.alerts : []
+                );
+            }
+        } catch (error) {
+            console.error("Active alerts error:", error);
+        }
+    }, []);
+
 
     /* =====================================================
        INITIAL LOAD
@@ -384,9 +419,12 @@ const MarineUserDashboard = () => {
 
         loadDashboard();
 
+        loadActiveAlerts();
+
     }, [
         loadUser,
-        loadDashboard
+        loadDashboard,
+        loadActiveAlerts
     ]);
 
 
@@ -397,6 +435,8 @@ const MarineUserDashboard = () => {
     const handleRefresh = () => {
 
         loadDashboard();
+
+        loadActiveAlerts();
 
     };
 
@@ -647,6 +687,71 @@ const MarineUserDashboard = () => {
 
                 </div>
 
+            )}
+
+
+            {/* =================================================
+               AUTHORITY ALERTS
+               ================================================= */}
+
+            {activeAlerts.length > 0 && (
+                <section className="dashboard-section alert-feed-section">
+
+                    <SectionHeader
+                        title="Active marine alerts"
+                        subtitle="Official warnings issued by Marine Authorities"
+                    />
+
+                    <div className="marine-alert-feed">
+                        {activeAlerts.map((alert) => {
+                            const severity = (alert.severity || "LOW").toUpperCase();
+
+                            return (
+                                <article
+                                    className={`marine-alert-card alert-severity-${severity.toLowerCase()}`}
+                                    key={alert.id}
+                                >
+                                    <div className="marine-alert-icon">
+                                        <AlertTriangle size={18} />
+                                    </div>
+
+                                    <div className="marine-alert-body">
+                                        <div className="marine-alert-heading">
+                                            <h3>{alert.title}</h3>
+                                            <span className="marine-alert-severity">
+                                                {severity}
+                                            </span>
+                                        </div>
+
+                                        {alert.description && (
+                                            <p>{alert.description}</p>
+                                        )}
+
+                                        <div className="marine-alert-meta">
+                                            <span>
+                                                <Clock size={12} />
+                                                {alert.created_at
+                                                    ? new Date(alert.created_at).toLocaleString("en-IN", {
+                                                        dateStyle: "medium",
+                                                        timeStyle: "short"
+                                                    })
+                                                    : "Recently issued"}
+                                            </span>
+
+                                            {alert.latitude != null && alert.longitude != null && (
+                                                <span>
+                                                    <MapPin size={12} />
+                                                    {Number(alert.latitude).toFixed(2)}, {Number(alert.longitude).toFixed(2)}
+                                                </span>
+                                            )}
+                                        </div>
+                                    </div>
+                                </article>
+                            );
+                        })}
+                    </div>
+
+                </section>
             )}
 
 

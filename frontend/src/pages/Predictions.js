@@ -66,11 +66,7 @@ const Predictions = () => {
 
     const getToken = () => {
 
-        return (
-            localStorage.getItem("token") ||
-            localStorage.getItem("access_token") ||
-            localStorage.getItem("jwt")
-        );
+        return localStorage.getItem("access_token");
 
     };
 
@@ -125,6 +121,17 @@ const Predictions = () => {
 
             } catch {
                 // Ignore JSON parsing error
+            }
+
+            if (response.status === 401 || response.status === 422) {
+                localStorage.removeItem("access_token");
+                localStorage.removeItem("token");
+                localStorage.removeItem("jwt");
+                localStorage.removeItem("jwt_token");
+                localStorage.removeItem("user");
+
+                message =
+                    "Your session is invalid or expired. Please log in again.";
             }
 
             throw new Error(message);

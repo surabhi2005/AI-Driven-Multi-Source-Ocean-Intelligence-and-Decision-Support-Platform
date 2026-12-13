@@ -12,8 +12,11 @@ import {
     AlertTriangle,
     Activity,
     BarChart3,
+    ShieldAlert,
     Settings,
-    LogOut
+    LogOut,
+    Flame,
+    Radio,
 } from "lucide-react";
 
 import { useAuth } from "../../context/AuthContext";
@@ -207,136 +210,143 @@ const Sidebar = () => {
             <nav className="sidebar-nav">
 
 
-                {/* DASHBOARD */}
+                {/* =========================================
+                    MARINE USER NAV
+                ========================================= */}
 
-                <NavLink
-                    to="/dashboard"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
+                {role === "marine_user" && (
+                    <>
 
-                    <LayoutDashboard size={18} />
+                        <NavLink
+                            to="/dashboard"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <LayoutDashboard size={18} />
+                            <span>Overview</span>
+                        </NavLink>
 
-                    <span>
-                        Overview
-                    </span>
+                        <NavLink
+                            to="/ocean-map"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <Map size={18} />
+                            <span>Ocean Map</span>
+                        </NavLink>
 
-                </NavLink>
+                        <NavLink
+                            to="/ocean-data"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <Database size={18} />
+                            <span>Ocean Data</span>
+                        </NavLink>
 
+                        <NavLink
+                            to="/anomalies"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <AlertTriangle size={18} />
+                            <span>Anomalies</span>
+                        </NavLink>
 
-                {/* OCEAN MAP */}
+                        <NavLink
+                            to="/predictions"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <Activity size={18} />
+                            <span>Predictions</span>
+                        </NavLink>
 
-                <NavLink
-                    to="/ocean-map"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
+                        <NavLink
+                            to="/analytics"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <BarChart3 size={18} />
+                            <span>Analytics</span>
+                        </NavLink>
 
-                    <Map size={18} />
+                        <NavLink
+                            to="/risk-analysis"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <ShieldAlert size={18} />
+                            <span>Risk Analysis</span>
+                        </NavLink>
 
-                    <span>
-                        Ocean Map
-                    </span>
-
-                </NavLink>
-
-
-                {/* OCEAN DATA */}
-
-                <NavLink
-                    to="/ocean-data"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
-
-                    <Database size={18} />
-
-                    <span>
-                        Ocean Data
-                    </span>
-
-                </NavLink>
-
-
-                {/* ANOMALIES */}
-
-                <NavLink
-                    to="/anomalies"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
-
-                    <AlertTriangle size={18} />
-
-                    <span>
-                        Anomalies
-                    </span>
-
-                </NavLink>
+                    </>
+                )}
 
 
-                {/* PREDICTIONS */}
+                {/* =========================================
+                    MARINE AUTHORITY NAV
+                ========================================= */}
 
-                <NavLink
-                    to="/predictions"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
+                {role === "marine_authority" && (
+                    <>
 
-                    <Activity size={18} />
+                        <NavLink
+                            to="/authority-dashboard"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <LayoutDashboard size={18} />
+                            <span>Situation Overview</span>
+                        </NavLink>
 
-                    <span>
-                        Predictions
-                    </span>
+                        <NavLink
+                            to="/authority-alerts"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <Flame size={18} />
+                            <span>Alert Command</span>
+                        </NavLink>
 
-                </NavLink>
+                        <NavLink
+                            to="/authority-zones"
+                            className={({ isActive }) =>
+                                `sidebar-link ${isActive ? "active" : ""}`
+                            }
+                        >
+                            <Radio size={18} />
+                            <span>Zone Management</span>
+                        </NavLink>
+
+                    </>
+                )}
 
 
-                {/* ANALYTICS */}
+                {/* =========================================
+                    OTHER ROLES — fallback to dashboard
+                ========================================= */}
 
-                <NavLink
-                    to="/analytics"
-                    className={({ isActive }) =>
-                        `sidebar-link ${
-                            isActive
-                                ? "active"
-                                : ""
-                        }`
-                    }
-                >
-
-                    <BarChart3 size={18} />
-
-                    <span>
-                        Analytics
-                    </span>
-
-                </NavLink>
+                {role !== "marine_user" && role !== "marine_authority" && (
+                    <NavLink
+                        to="/dashboard"
+                        className={({ isActive }) =>
+                            `sidebar-link ${isActive ? "active" : ""}`
+                        }
+                    >
+                        <LayoutDashboard size={18} />
+                        <span>Dashboard</span>
+                    </NavLink>
+                )}
 
 
             </nav>

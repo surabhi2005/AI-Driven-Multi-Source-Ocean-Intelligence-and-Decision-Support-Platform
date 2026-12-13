@@ -19,10 +19,15 @@ const AnomalyDistribution = () => {
     const [error, setError] = useState("");
 
     const getToken = () => {
-        return (
-            localStorage.getItem("access_token") ||
-            localStorage.getItem("token")
-        );
+        return localStorage.getItem("access_token");
+    };
+
+    const clearInvalidSession = () => {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("token");
+        localStorage.removeItem("jwt");
+        localStorage.removeItem("jwt_token");
+        localStorage.removeItem("user");
     };
 
 
@@ -54,11 +59,14 @@ const AnomalyDistribution = () => {
 
             if (!response.ok) {
 
-                const errorText =
-                    await response.text();
+                if (response.status === 401 || response.status === 422) {
+                    clearInvalidSession();
+                }
 
                 throw new Error(
-                    `Failed to load anomaly summary (${response.status})`
+                    response.status === 401 || response.status === 422
+                        ? "Your session is invalid or expired. Please log in again."
+                        : `Failed to load anomaly summary (${response.status})`
                 );
             }
 
@@ -114,12 +122,7 @@ const AnomalyDistribution = () => {
     }, []);
 
 
-    /*
-     * IMPORTANT
-     *
-     * Percentages are calculated from
-     * the values received from Flask.
-     */
+    
 
     const total = data.total;
 
@@ -211,9 +214,6 @@ const AnomalyDistribution = () => {
     return (
         <div className="marine-anomaly-v2">
 
-            {/* =========================================
-                HEADER
-            ========================================== */}
 
             <div className="marine-anomaly-v2-header">
 
@@ -298,10 +298,6 @@ const AnomalyDistribution = () => {
             </div>
 
 
-            {/* =========================================
-                HIGH
-            ========================================== */}
-
             <div className="marine-anomaly-v2-item">
 
                 <div className="marine-anomaly-v2-item-header">
@@ -352,10 +348,6 @@ const AnomalyDistribution = () => {
 
             </div>
 
-
-            {/* =========================================
-                EXTREME
-            ========================================== */}
 
             <div className="marine-anomaly-v2-item">
 

@@ -45,12 +45,16 @@ const Anomalies = () => {
 
     const getToken = () => {
 
-        const token =
-            localStorage.getItem("token") ||
-            localStorage.getItem("access_token") ||
-            localStorage.getItem("jwt");
+        return localStorage.getItem("access_token");
+    };
 
-        return token;
+
+    const clearInvalidSession = () => {
+        localStorage.removeItem("access_token");
+        localStorage.removeItem("token");
+        localStorage.removeItem("jwt");
+        localStorage.removeItem("jwt_token");
+        localStorage.removeItem("user");
     };
 
 
@@ -103,6 +107,12 @@ const Anomalies = () => {
 
                 } catch {
                     // Ignore JSON parsing error
+                }
+
+                if (response.status === 401 || response.status === 422) {
+                    clearInvalidSession();
+                    message =
+                        "Your session is invalid or expired. Please log in again.";
                 }
 
                 throw new Error(message);
@@ -172,8 +182,14 @@ const Anomalies = () => {
 
             if (!response.ok) {
 
+                if (response.status === 401 || response.status === 422) {
+                    clearInvalidSession();
+                }
+
                 throw new Error(
-                    `Summary request failed: ${response.status}`
+                    response.status === 401 || response.status === 422
+                        ? "Your session is invalid or expired. Please log in again."
+                        : `Summary request failed: ${response.status}`
                 );
 
             }

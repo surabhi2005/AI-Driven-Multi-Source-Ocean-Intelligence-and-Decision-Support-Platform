@@ -1,0 +1,684 @@
+/* =========================================================
+   MARINE AUTHORITY DASHBOARD
+========================================================= */
+
+.authority-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 28px 50px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.authority-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 26px;
+}
+
+.authority-header h1 {
+    margin: 0;
+    color: #14264d;
+    font-size: 36px;
+    line-height: 1.15;
+    font-weight: 750;
+}
+
+.authority-header p {
+    margin: 8px 0 0;
+    color: #7383a2;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 520px;
+}
+
+.authority-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   OVERALL STATUS BANNER
+========================================================= */
+
+.authority-status-banner {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 22px;
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-radius: 16px;
+    border: 1.5px solid;
+}
+
+.auth-banner-low     { background: #f0faf8; border-color: #a8ddd7; color: #1a6b61; }
+.auth-banner-medium  { background: #fffbf0; border-color: #f0d080; color: #7a5200; }
+.auth-banner-high    { background: #fff8f0; border-color: #f0b870; color: #7a3200; }
+.auth-banner-extreme { background: #fff4f5; border-color: #f0a0b0; color: #7a0018; }
+
+.authority-status-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.authority-status-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.authority-status-body strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.authority-status-body span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+.authority-status-meta {
+    display: flex;
+    gap: 28px;
+    flex-shrink: 0;
+}
+
+.authority-status-stat {
+    text-align: right;
+}
+
+.authority-status-stat strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.authority-status-stat strong span {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+.authority-status-stat > span {
+    display: block;
+    margin-top: 4px;
+    font-size: 10px;
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   STAT CARDS ROW
+========================================================= */
+
+.authority-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.authority-stat-card {
+    padding: 20px 22px;
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 16px;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.authority-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(21, 38, 77, 0.07);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+}
+
+.stat-card-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+}
+
+.stat-icon-red    { background: #fbe8ed; color: #b02040; }
+.stat-icon-orange { background: #fff3e0; color: #c05800; }
+.stat-icon-teal   { background: #e6f7f4; color: #1a7060; }
+.stat-icon-blue   { background: #eaf2fd; color: #2a60b0; }
+.stat-icon-purple { background: #f0eafa; color: #6d3bb0; }
+
+.stat-card-badge {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.badge-danger  { background: #fbe8ed; color: #b02040; }
+.badge-warning { background: #fff3e0; color: #c05800; }
+.badge-safe    { background: #e6f7f4; color: #1a7060; }
+.badge-info    { background: #eaf2fd; color: #2a60b0; }
+
+.stat-card-value {
+    font-size: 32px;
+    font-weight: 750;
+    color: #14264d;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-card-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e4f6e;
+    margin-bottom: 3px;
+}
+
+.stat-card-sub {
+    font-size: 11px;
+    color: #8795ad;
+}
+
+
+/* =========================================================
+   TWO-COLUMN GRID
+========================================================= */
+
+.authority-main-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   PANEL (shared card shell)
+========================================================= */
+
+.authority-panel {
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 17px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.authority-panel-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.authority-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: #2a3a5e;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.authority-panel-title svg { color: #5a7090; }
+
+.authority-panel-count {
+    font-size: 12px;
+    color: #8795ad;
+}
+
+
+/* =========================================================
+   RISK DISTRIBUTION PANEL
+========================================================= */
+
+.authority-dist-body {
+    padding: 20px 24px;
+}
+
+.authority-dist-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.authority-dist-row:last-child { margin-bottom: 0; }
+
+.authority-dist-label {
+    width: 68px;
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.dist-label-low     { color: #1a6b61; }
+.dist-label-medium  { color: #7a5200; }
+.dist-label-high    { color: #7a3200; }
+.dist-label-extreme { color: #7a0018; }
+
+.authority-dist-track {
+    flex: 1;
+    height: 9px;
+    background: #f0f2f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.authority-dist-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.dist-fill-low     { background: #4ecdc4; }
+.dist-fill-medium  { background: #f5c842; }
+.dist-fill-high    { background: #f5924a; }
+.dist-fill-extreme { background: #e84a6f; }
+
+.authority-dist-pct {
+    width: 36px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a6a8a;
+}
+
+.authority-dist-count {
+    width: 48px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e4f6e;
+}
+
+
+/* =========================================================
+   DANGER ZONES PANEL
+========================================================= */
+
+.authority-zones-list {
+    padding: 12px 0;
+}
+
+.authority-zone-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 24px;
+    border-bottom: 1px solid #f0f2f6;
+    transition: background 0.15s ease;
+}
+
+.authority-zone-row:last-child { border-bottom: none; }
+.authority-zone-row:hover { background: #fafcfe; }
+
+.zone-row-rank {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f0f2f6;
+    font-size: 10px;
+    font-weight: 700;
+    color: #7a8aaa;
+}
+
+.zone-row-rank.rank-extreme { background: #fbe8ed; color: #b02040; }
+.zone-row-rank.rank-high    { background: #fff3e0; color: #c05800; }
+
+.zone-row-loc {
+    flex: 1;
+    min-width: 0;
+}
+
+.zone-row-coords {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a3a5e;
+}
+
+.zone-row-time {
+    display: block;
+    font-size: 11px;
+    color: #9aa8c0;
+    margin-top: 2px;
+}
+
+.zone-row-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.zone-score-num {
+    font-size: 15px;
+    font-weight: 750;
+    color: #14264d;
+}
+
+.zone-score-bar-track {
+    width: 60px;
+    height: 4px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.zone-score-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f5924a, #e84a6f);
+}
+
+
+/* =========================================================
+   RISK BADGE (shared)
+========================================================= */
+
+.auth-risk-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    flex-shrink: 0;
+}
+
+.auth-risk-low     { color: #1a6b61; background: #e6f7f4; }
+.auth-risk-medium  { color: #7a5200; background: #fff8e1; }
+.auth-risk-high    { color: #7a3200; background: #fff3e0; }
+.auth-risk-extreme { color: #7a0018; background: #fbe8ed; }
+
+
+/* =========================================================
+   ANOMALY FEED PANEL
+========================================================= */
+
+.authority-anomaly-list {
+    padding: 8px 0;
+}
+
+.authority-anomaly-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px 24px;
+    border-bottom: 1px solid #f0f2f6;
+    transition: background 0.15s ease;
+}
+
+.authority-anomaly-row:last-child { border-bottom: none; }
+.authority-anomaly-row:hover { background: #fafcfe; }
+
+.anomaly-row-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 4px;
+}
+
+.dot-extreme { background: #e84a6f; box-shadow: 0 0 0 3px rgba(232, 74, 111, 0.15); }
+.dot-high    { background: #f5924a; box-shadow: 0 0 0 3px rgba(245, 146, 74, 0.15); }
+.dot-medium  { background: #f5c842; box-shadow: 0 0 0 3px rgba(245, 200, 66, 0.15); }
+.dot-normal  { background: #4ecdc4; }
+
+.anomaly-row-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.anomaly-row-type {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #2a3a5e;
+    margin-bottom: 2px;
+}
+
+.anomaly-row-loc {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #8795ad;
+}
+
+.anomaly-row-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.anomaly-row-time {
+    font-size: 11px;
+    color: #9aa8c0;
+}
+
+.severity-badge-sm {
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.sev-extreme { background: #fbe8ed; color: #b02040; }
+.sev-high    { background: #fff3e0; color: #c05800; }
+.sev-medium  { background: #fff8e1; color: #7a5200; }
+.sev-normal  { background: #e6f7f4; color: #1a7060; }
+
+
+/* =========================================================
+   FULL-WIDTH BOTTOM PANEL
+========================================================= */
+
+.authority-full-panel {
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 17px;
+    overflow: hidden;
+    margin-bottom: 24px;
+}
+
+
+/* =========================================================
+   SHARED UTILITIES
+========================================================= */
+
+.page-eyebrow {
+    margin-bottom: 8px;
+    color: #27aeb2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.live-data-badge {
+    height: 46px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e1e7f0;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #20aeb0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7ce1d7;
+    box-shadow: 0 0 0 5px rgba(124, 225, 215, 0.16);
+}
+
+.refresh-btn {
+    height: 46px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #dfe5ef;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #596b8d;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.refresh-btn:hover    { background: #f8faff; border-color: #cfd8e8; }
+.refresh-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.spin { animation: auth-spin 0.9s linear infinite; }
+
+@keyframes auth-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* =========================================================
+   LOADING / EMPTY / ERROR
+========================================================= */
+
+.authority-loading {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #8291aa;
+    font-size: 14px;
+}
+
+.authority-empty {
+    min-height: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: #9aa7ba;
+    font-size: 13px;
+}
+
+.authority-error {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 22px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border: 1px solid #f5bfc8;
+    border-radius: 14px;
+    background: #fff4f5;
+    color: #c93655;
+    font-size: 13px;
+}
+
+.authority-error strong { display: block; font-size: 14px; font-weight: 700; margin-bottom: 3px; }
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1200px) {
+    .authority-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1000px) {
+    .authority-main-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .authority-page {
+        padding: 22px 16px 40px;
+    }
+
+    .authority-header {
+        flex-direction: column;
+    }
+
+    .authority-header-actions {
+        width: 100%;
+    }
+
+    .authority-stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .authority-status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .authority-status-meta {
+        flex-direction: row;
+        gap: 20px;
+    }
+}

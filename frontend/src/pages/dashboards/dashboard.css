@@ -276,6 +276,97 @@
     margin-top: 0;
 }
 
+.alert-feed-section {
+    margin-top: 26px;
+}
+
+.marine-alert-feed {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.marine-alert-card {
+    display: flex;
+    gap: 13px;
+    padding: 17px 18px;
+    border: 1px solid #e5eaf2;
+    border-left: 4px solid #7c8da9;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 5px 18px rgba(20, 38, 77, 0.04);
+}
+
+.alert-severity-medium { border-left-color: #d5a900; }
+.alert-severity-high { border-left-color: #e57b28; }
+.alert-severity-extreme { border-left-color: #c93655; }
+
+.marine-alert-icon {
+    display: flex;
+    align-items: flex-start;
+    color: #7383a2;
+    padding-top: 2px;
+}
+
+.alert-severity-medium .marine-alert-icon { color: #b28b00; }
+.alert-severity-high .marine-alert-icon { color: #c35e12; }
+.alert-severity-extreme .marine-alert-icon { color: #b02040; }
+
+.marine-alert-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.marine-alert-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.marine-alert-heading h3 {
+    margin: 0;
+    color: #14264d;
+    font-size: 14px;
+    line-height: 1.35;
+}
+
+.marine-alert-severity {
+    flex-shrink: 0;
+    padding: 4px 8px;
+    border-radius: 20px;
+    background: #eef2f7;
+    color: #536581;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .5px;
+}
+
+.alert-severity-medium .marine-alert-severity { background: #fff8df; color: #806000; }
+.alert-severity-high .marine-alert-severity { background: #fff0e4; color: #9b4b0b; }
+.alert-severity-extreme .marine-alert-severity { background: #fbe8ed; color: #b02040; }
+
+.marine-alert-body p {
+    margin: 7px 0 9px;
+    color: #687995;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.marine-alert-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    color: #91a0b7;
+    font-size: 10px;
+}
+
+.marine-alert-meta span {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
 .section-header {
     display: flex;
 

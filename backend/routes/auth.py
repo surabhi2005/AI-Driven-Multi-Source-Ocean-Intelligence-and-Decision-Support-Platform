@@ -8,6 +8,7 @@ from flask_jwt_extended import (
 
 from extensions import bcrypt, db
 from models import User
+from services.auth_service import register_user
 
 
 # ============================================================
@@ -31,6 +32,28 @@ def get_current_user():
         pass
 
     return User.query.get(user_id)
+
+
+# ============================================================
+# REGISTER
+# POST /api/auth/register
+# ============================================================
+
+@auth_bp.route("/register", methods=["POST"])
+def register():
+
+    data = request.get_json(silent=True) or {}
+
+    try:
+        response, status = register_user(data)
+        return jsonify(response), status
+    except Exception as e:
+        db.session.rollback()
+        print("Registration error:", str(e))
+        return jsonify({
+            "success": False,
+            "message": "Registration failed"
+        }), 500
 
 
 # ============================================================
@@ -130,7 +153,11 @@ def login():
         # ----------------------------------------------------
 
         access_token = create_access_token(
-            identity=str(user.id)
+            identity=str(user.id),
+            additional_claims={
+                "role": user.role,
+                "email": user.email,
+            }
         )
 
 

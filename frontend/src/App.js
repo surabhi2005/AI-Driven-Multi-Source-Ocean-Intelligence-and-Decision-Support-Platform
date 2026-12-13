@@ -42,6 +42,12 @@ import MarineUserDashboard
 import MarineAuthorityDashboard
     from "./pages/dashboards/MarineAuthorityDashboard";
 
+import AlertCommand
+    from "./pages/AlertCommand";
+
+import ZoneManagement
+    from "./pages/ZoneManagement";
+
 import AdminDashboard
     from "./pages/dashboards/AdminDashboard";
 
@@ -68,9 +74,12 @@ import Predictions
 import Analytics
     from "./pages/Analytics";
 
+import RiskAnalysis
+    from "./pages/RiskAnalysis";
+
 
 // ============================================================
-// PROFILE
+// SHARED PAGES
 // ============================================================
 
 import Profile
@@ -82,6 +91,39 @@ import Profile
 // ============================================================
 
 import "./components/layout/layout.css";
+
+
+// ============================================================
+// ROLE-AWARE DEFAULT REDIRECT
+// Reads role from localStorage and sends user to their home.
+// ============================================================
+
+const RoleDefaultRedirect = () => {
+    let role = "marine_user";
+
+    try {
+        const stored = localStorage.getItem("user");
+        if (stored) {
+            role = JSON.parse(stored)?.role || "marine_user";
+        }
+    } catch {
+        // ignore
+    }
+
+    const HOME = {
+        marine_user:      "/dashboard",
+        marine_authority: "/authority-dashboard",
+        admin:            "/admin-dashboard",
+        researcher:       "/researcher-dashboard",
+    };
+
+    return (
+        <Navigate
+            to={HOME[role] || "/login"}
+            replace
+        />
+    );
+};
 
 
 // ============================================================
@@ -109,7 +151,6 @@ function App() {
                             <Login />
                         }
                     />
-
 
                     <Route
                         path="/register"
@@ -148,34 +189,12 @@ function App() {
                             }
                         >
 
-
-                            {/* ------------------------------------------
-                                DASHBOARD
-                            ------------------------------------------ */}
-
                             <Route
                                 path="/dashboard"
                                 element={
                                     <MarineUserDashboard />
                                 }
                             />
-
-
-                            {/* ------------------------------------------
-                                PROFILE
-                            ------------------------------------------ */}
-
-                            <Route
-                                path="/profile"
-                                element={
-                                    <Profile />
-                                }
-                            />
-
-
-                            {/* ------------------------------------------
-                                OCEAN MAP
-                            ------------------------------------------ */}
 
                             <Route
                                 path="/ocean-map"
@@ -184,22 +203,12 @@ function App() {
                                 }
                             />
 
-
-                            {/* ------------------------------------------
-                                OCEAN DATA
-                            ------------------------------------------ */}
-
                             <Route
                                 path="/ocean-data"
                                 element={
                                     <OceanData />
                                 }
                             />
-
-
-                            {/* ------------------------------------------
-                                ANOMALIES
-                            ------------------------------------------ */}
 
                             <Route
                                 path="/anomalies"
@@ -208,22 +217,12 @@ function App() {
                                 }
                             />
 
-
-                            {/* ------------------------------------------
-                                PREDICTIONS
-                            ------------------------------------------ */}
-
                             <Route
                                 path="/predictions"
                                 element={
                                     <Predictions />
                                 }
                             />
-
-
-                            {/* ------------------------------------------
-                                ANALYTICS
-                            ------------------------------------------ */}
 
                             <Route
                                 path="/analytics"
@@ -232,6 +231,12 @@ function App() {
                                 }
                             />
 
+                            <Route
+                                path="/risk-analysis"
+                                element={
+                                    <RiskAnalysis />
+                                }
+                            />
 
                         </Route>
 
@@ -254,6 +259,20 @@ function App() {
                                 path="/authority-dashboard"
                                 element={
                                     <MarineAuthorityDashboard />
+                                }
+                            />
+
+                            <Route
+                                path="/authority-alerts"
+                                element={
+                                    <AlertCommand />
+                                }
+                            />
+
+                            <Route
+                                path="/authority-zones"
+                                element={
+                                    <ZoneManagement />
                                 }
                             />
 
@@ -308,35 +327,84 @@ function App() {
                         </Route>
 
 
+                        {/* ==================================================
+                            SHARED — accessible by all authenticated roles
+                        ================================================== */}
+
+                        <Route
+                            element={
+                                <RoleRoute
+                                    allowedRoles={[
+                                        "marine_user",
+                                        "marine_authority",
+                                        "admin",
+                                        "researcher",
+                                    ]}
+                                />
+                            }
+                        >
+
+                            <Route
+                                path="/profile"
+                                element={
+                                    <Profile />
+                                }
+                            />
+
+                        </Route>
+
+
+                        {/* ==================================================
+                            UNAUTHORIZED
+                        ================================================== */}
+
+                        <Route
+                            path="/unauthorized"
+                            element={
+                                <div style={{
+                                    display: "flex",
+                                    flexDirection: "column",
+                                    alignItems: "center",
+                                    justifyContent: "center",
+                                    minHeight: "60vh",
+                                    gap: "12px",
+                                    color: "#526482",
+                                    fontFamily: "inherit",
+                                }}>
+                                    <strong style={{ fontSize: 22, color: "#14264d" }}>
+                                        Access Denied
+                                    </strong>
+                                    <p style={{ margin: 0, fontSize: 14 }}>
+                                        You don't have permission to view this page.
+                                    </p>
+                                </div>
+                            }
+                        />
+
+
                     </Route>
 
 
                     {/* ==================================================
-                        DEFAULT ROUTE
+                        DEFAULT ROUTE — role-aware
                     ================================================== */}
 
                     <Route
                         path="/"
                         element={
-                            <Navigate
-                                to="/dashboard"
-                                replace
-                            />
+                            <RoleDefaultRedirect />
                         }
                     />
 
 
                     {/* ==================================================
-                        UNKNOWN ROUTE
+                        UNKNOWN ROUTE — role-aware fallback
                     ================================================== */}
 
                     <Route
                         path="*"
                         element={
-                            <Navigate
-                                to="/dashboard"
-                                replace
-                            />
+                            <RoleDefaultRedirect />
                         }
                     />
 

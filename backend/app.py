@@ -5,7 +5,7 @@ from config import Config
 from extensions import db, bcrypt, jwt
 
 # Import Models
-from models import User, OceanPrediction, ValidatedAnomaly, AnomalyEvent, OceanSummary
+from models import User, OceanPrediction, ValidatedAnomaly, AnomalyEvent, OceanSummary, MarineAlert, MarineZone
 
 # Import Blueprints
 from routes import (
@@ -14,6 +14,8 @@ from routes import (
     predictions_bp,
     ocean_bp,
     anomalies_bp,
+    risk_bp,
+    authority_bp,
 )
 
 
@@ -48,6 +50,8 @@ app.register_blueprint(dashboard_bp, url_prefix="/api/dashboard")
 app.register_blueprint(predictions_bp, url_prefix="/api/predictions")
 app.register_blueprint(ocean_bp, url_prefix="/api/ocean")
 app.register_blueprint(anomalies_bp, url_prefix="/api/anomalies")
+app.register_blueprint(risk_bp, url_prefix="/api/risk")
+app.register_blueprint(authority_bp, url_prefix="/api/authority")
 
 
 

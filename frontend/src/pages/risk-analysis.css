@@ -1,0 +1,923 @@
+/* =========================================================
+   RISK ANALYSIS PAGE
+========================================================= */
+
+.risk-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 30px 28px 50px;
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.risk-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 24px;
+}
+
+.risk-header h1 {
+    margin: 0;
+    color: #14264d;
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: 750;
+}
+
+.risk-header p {
+    margin: 8px 0 0;
+    color: #7383a2;
+    font-size: 15px;
+    line-height: 1.6;
+    max-width: 560px;
+}
+
+.risk-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-top: 8px;
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   OVERALL STATUS BANNER — first thing user sees
+========================================================= */
+
+.risk-status-banner {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    border-radius: 16px;
+    border: 1.5px solid;
+}
+
+.risk-banner-low     { background: #f0faf8; border-color: #a8ddd7; color: #1a6b61; }
+.risk-banner-medium  { background: #fffbf0; border-color: #f0d080; color: #7a5200; }
+.risk-banner-high    { background: #fff8f0; border-color: #f0b870; color: #7a3200; }
+.risk-banner-extreme { background: #fff4f5; border-color: #f0a0b0; color: #7a0018; }
+
+.risk-status-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.65);
+}
+
+.risk-status-body {
+    flex: 1;
+    min-width: 0;
+}
+
+.risk-status-body strong {
+    display: block;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.risk-status-body span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    opacity: 0.85;
+    line-height: 1.5;
+}
+
+.risk-status-score {
+    flex-shrink: 0;
+    text-align: right;
+}
+
+.risk-status-score strong {
+    display: block;
+    font-size: 36px;
+    font-weight: 750;
+    line-height: 1;
+}
+
+.risk-status-score strong span {
+    font-size: 16px;
+    font-weight: 500;
+    opacity: 0.6;
+}
+
+.risk-status-score > span {
+    display: block;
+    margin-top: 4px;
+    font-size: 11px;
+    opacity: 0.65;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+
+/* =========================================================
+   WHAT TO DO NOW
+========================================================= */
+
+.risk-action-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 18px;
+    padding: 16px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    background: #f0f4ff;
+    border: 1px solid #d0d8f0;
+    border-radius: 12px;
+}
+
+.risk-action-left strong {
+    display: block;
+    color: #2a3560;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.risk-action-left p {
+    margin: 0;
+    color: #5060a0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.risk-action-right span {
+    white-space: nowrap;
+    color: #4e5fa8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   EXPLAINER — collapsible details element
+========================================================= */
+
+.risk-explainer-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 26px;
+    padding: 14px 18px;
+    background: #f8f9ff;
+    border: 1px solid #e0e4f0;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.risk-explainer-card summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    list-style: none;
+    color: #4e5fa8;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    user-select: none;
+}
+
+.risk-explainer-card summary::-webkit-details-marker { display: none; }
+
+.risk-explainer-card p {
+    margin: 12px 0 0 42px;
+    color: #6070a0;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+.risk-explainer-card p strong {
+    color: #3a4a80;
+    font-weight: 600;
+}
+
+.risk-explainer-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    background: #eef0fb;
+    color: #4e5fa8;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+
+.risk-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #3e4f6e;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+
+/* =========================================================
+   SIGNAL CARDS — what's driving risk
+========================================================= */
+
+.risk-signals-section {
+    margin-bottom: 26px;
+}
+
+.risk-signals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.risk-signal-card {
+    padding: 18px;
+    border-radius: 14px;
+    border: 1.5px solid;
+    background: #ffffff;
+    box-sizing: border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.risk-signal-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(21, 38, 77, 0.07);
+}
+
+.signal-safe    { border-color: #b8e8e2; background: #f4fcfb; }
+.signal-caution { border-color: #f0d080; background: #fffdf0; }
+.signal-danger  { border-color: #f0a0b0; background: #fff8f9; }
+
+.risk-signal-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.risk-signal-icon { color: #5a7090; }
+
+.risk-signal-label {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2a3a5e;
+}
+
+.signal-status-pill {
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    flex-shrink: 0;
+}
+
+.pill-safe    { background: #e6f7f4; color: #1a6b61; }
+.pill-caution { background: #fff8e1; color: #7a5200; }
+.pill-danger  { background: #fbe8ed; color: #7a0018; }
+
+.risk-signal-meaning {
+    margin-bottom: 10px;
+    color: #5a6a8a;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.risk-signal-counts {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.signal-count-danger  { color: #b02040; }
+.signal-count-caution { color: #8a5200; }
+.signal-count-safe    { display: flex; align-items: center; gap: 5px; color: #1a7060; }
+
+.risk-signal-action {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(0,0,0,0.06);
+    font-size: 12px;
+    font-weight: 600;
+    color: #4e5fa8;
+    line-height: 1.4;
+}
+
+
+/* =========================================================
+   DANGER ZONES
+========================================================= */
+
+.risk-danger-zones {
+    margin-bottom: 26px;
+}
+
+.risk-zones-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.risk-zone-card {
+    padding: 16px;
+    border-radius: 14px;
+    border: 1.5px solid;
+    background: #ffffff;
+    box-sizing: border-box;
+}
+
+.zone-high    { border-color: #f0b870; background: #fff9f4; }
+.zone-extreme { border-color: #f0a0b0; background: #fff8f9; }
+
+.risk-zone-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.risk-zone-loc {
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+    min-width: 0;
+}
+
+.risk-zone-loc svg { flex-shrink: 0; color: #7a8aaa; margin-top: 1px; }
+
+.zone-coords {
+    font-size: 12px;
+    font-weight: 700;
+    color: #2a3a5e;
+    line-height: 1.4;
+}
+
+.risk-zone-score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.risk-zone-score {
+    flex: 1;
+    height: 6px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.zone-score-val {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #7a8aaa;
+    white-space: nowrap;
+}
+
+.risk-zone-why {
+    margin-bottom: 8px;
+}
+
+.zone-why-label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    color: #8a98b4;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.risk-zone-bar {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f5924a, #e84a6f);
+    transition: width 0.5s ease;
+}
+
+.risk-zone-signals {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.zone-signal-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 8px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.tag-danger  { background: #fbe8ed; color: #b02040; }
+.tag-caution { background: #fff8e1; color: #8a5200; }
+
+.risk-zone-time {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #9aa8c0;
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   DISTRIBUTION
+========================================================= */
+
+.risk-distribution-card {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 26px;
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 17px;
+    overflow: hidden;
+}
+
+.risk-distribution-header {
+    padding: 20px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.risk-distribution-header h2 {
+    margin: 0;
+    color: #152950;
+    font-size: 18px;
+    font-weight: 720;
+}
+
+.risk-distribution-header p {
+    margin: 5px 0 0;
+    color: #8795ad;
+    font-size: 13px;
+}
+
+.risk-distribution-body {
+    padding: 22px 26px;
+}
+
+.risk-dist-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.risk-dist-row:last-child { margin-bottom: 0; }
+
+.risk-dist-label {
+    width: 72px;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.label-low     { color: #1a6b61; }
+.label-medium  { color: #7a5200; }
+.label-high    { color: #7a3200; }
+.label-extreme { color: #7a0018; }
+
+.risk-dist-bar-track {
+    flex: 1;
+    height: 10px;
+    background: #f0f2f6;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.risk-dist-bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.6s ease;
+}
+
+.fill-low     { background: #4ecdc4; }
+.fill-medium  { background: #f5c842; }
+.fill-high    { background: #f5924a; }
+.fill-extreme { background: #e84a6f; }
+
+.risk-dist-pct {
+    width: 38px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 12px;
+    font-weight: 700;
+    color: #5a6a8a;
+}
+
+.risk-dist-count {
+    width: 52px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e4f6e;
+}
+
+
+/* =========================================================
+   DATA CARD + TABLE
+========================================================= */
+
+.risk-data-card {
+    width: 100%;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e1e7f0;
+    border-radius: 17px;
+    box-shadow: 0 2px 6px rgba(21, 38, 77, 0.025);
+}
+
+.risk-data-header {
+    min-height: 92px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.risk-data-header h2 {
+    margin: 0;
+    color: #152950;
+    font-size: 20px;
+    font-weight: 720;
+}
+
+.risk-data-header p {
+    margin: 6px 0 0;
+    color: #8795ad;
+    font-size: 13px;
+}
+
+.risk-filters {
+    padding: 16px 26px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    background: #fbfcfe;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.risk-select {
+    height: 46px;
+    min-width: 220px;
+    padding: 0 14px;
+    border: 1px solid #dfe5ef;
+    border-radius: 11px;
+    background: #ffffff;
+    color: #60718f;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.risk-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.risk-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.risk-table thead { background: #fbfcfe; }
+
+.risk-table th {
+    padding: 14px 18px;
+    text-align: left;
+    color: #8492aa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.th-with-icon {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.risk-table td {
+    padding: 17px 18px;
+    color: #586a89;
+    font-size: 13px;
+    border-bottom: 1px solid #f0f2f6;
+    vertical-align: middle;
+}
+
+.risk-table tbody tr:hover { background: #fafcfe; }
+.risk-table tbody tr:last-child td { border-bottom: none; }
+
+/* Signal cell coloring in table */
+.signal-cell-danger  { color: #b02040; font-weight: 600; }
+.signal-cell-caution { color: #8a5200; font-weight: 600; }
+.signal-cell-safe    { color: #586a89; }
+.signal-cell-unknown { color: #aab4c8; }
+
+
+/* =========================================================
+   RISK BADGES
+========================================================= */
+
+.risk-badge {
+    display: inline-flex;
+    align-items: center;
+    min-width: 72px;
+    justify-content: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.risk-low     { color: #1a6b61; background: #e6f7f4; }
+.risk-medium  { color: #7a5200; background: #fff8e1; }
+.risk-high    { color: #7a3200; background: #fff3e0; }
+.risk-extreme { color: #7a0018; background: #fbe8ed; }
+
+
+/* =========================================================
+   SCORE BAR
+========================================================= */
+
+.score-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.score-bar-track {
+    width: 80px;
+    height: 6px;
+    background: #edf0f5;
+    border-radius: 10px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.score-bar-fill {
+    height: 100%;
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.score-low     { background: #4ecdc4; }
+.score-medium  { background: #f5c842; }
+.score-high    { background: #f5924a; }
+.score-extreme { background: #e84a6f; }
+
+.score-value {
+    font-size: 13px;
+    font-weight: 600;
+    color: #3e4f6e;
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   SHARED — reused from anomalies/predictions
+========================================================= */
+
+.page-eyebrow {
+    margin-bottom: 8px;
+    color: #27aeb2;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.live-data-badge {
+    height: 48px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #e1e7f0;
+    border-radius: 24px;
+    background: #ffffff;
+    color: #20aeb0;
+    font-size: 14px;
+    font-weight: 650;
+}
+
+.live-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #7ce1d7;
+    box-shadow: 0 0 0 5px rgba(124, 225, 215, 0.16);
+}
+
+.refresh-btn {
+    height: 48px;
+    padding: 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #dfe5ef;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #596b8d;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.refresh-btn:hover    { background: #f8faff; border-color: #cfd8e8; }
+.refresh-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
+.record-count { color: #8795ad; font-size: 13px; }
+
+.time-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    color: #657695;
+}
+
+.time-cell svg { color: #9aa8bc; }
+
+.location-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.location-cell > svg { color: #37aeb1; }
+
+.location-cell div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.location-cell strong { color: #26395f; font-size: 13px; }
+.location-cell span   { color: #8c9ab0; font-size: 12px; }
+
+
+/* =========================================================
+   LOADING / EMPTY / ERROR
+========================================================= */
+
+.risk-loading {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #8291aa;
+    font-size: 14px;
+}
+
+.risk-empty {
+    min-height: 280px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    text-align: center;
+    color: #9aa7ba;
+}
+
+.risk-empty svg { margin-bottom: 10px; color: #b2bdcc; }
+.risk-empty h3  { margin: 0; color: #526482; font-size: 17px; }
+.risk-empty p   { margin: 7px 0 0; color: #95a2b7; font-size: 13px; }
+
+.risk-error {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 26px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    border: 1px solid #f5bfc8;
+    border-radius: 15px;
+    background: #fff4f5;
+    color: #c93655;
+}
+
+.risk-error strong { display: block; font-size: 15px; font-weight: 700; }
+.risk-error p      { margin: 5px 0 0; color: #d35b70; font-size: 13px; }
+
+
+/* =========================================================
+   SPIN
+========================================================= */
+
+.spin { animation: risk-spin 0.9s linear infinite; }
+
+@keyframes risk-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 1300px) {
+    .risk-zones-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 1100px) {
+    .risk-signals-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 900px) {
+    .risk-zones-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .risk-page {
+        padding: 22px 16px 40px;
+    }
+
+    .risk-header {
+        flex-direction: column;
+    }
+
+    .risk-header-actions {
+        width: 100%;
+    }
+
+    .risk-signals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-zones-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-status-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .risk-status-score {
+        text-align: left;
+    }
+
+    .risk-filters {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .risk-select {
+        width: 100%;
+    }
+}
